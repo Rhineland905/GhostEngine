@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Myra.Graphics2D;
 using Myra.Graphics2D.Brushes;
 using Myra.Graphics2D.UI;
+using System.IO;
 using static GhostEngine.DesktopGL.Editor.Config.SaveLoadConfig;
 
 namespace GhostEngine.DesktopGL.Editor.Settings
@@ -17,7 +18,7 @@ namespace GhostEngine.DesktopGL.Editor.Settings
             {
                 Title = Localization.Get("SettingsCore.Settings"),
                 Width = 440,
-                Height = 220 
+              
             };
 
             var root = new VerticalStackPanel { Background = null };
@@ -72,6 +73,29 @@ namespace GhostEngine.DesktopGL.Editor.Settings
             themeRow.Widgets.Add(blackRadio);
 
             body.Widgets.Add(themeRow);
+
+            var langRow = new HorizontalStackPanel
+            {
+                Spacing = 24,
+                Background = null
+            };
+
+            langRow.Widgets.Add( new Label { Text = Localization.Get("SettingsCore.Lang")+": " });
+
+            var langBox = new ComboView { Width = 150 };
+            foreach (string item in Localization.GetAllLang())
+            {
+                langBox.Widgets.Add(new Label { Text = Path.GetFileNameWithoutExtension(item) });
+            }
+            langBox.SelectedIndex = Localization.GetIndexLang();
+            langBox.SelectedIndexChanged += (s, e) =>{
+                int i = langBox.SelectedIndex ?? 0;
+                ButtonsEventsSettings.ChangeLang(i);
+            };
+
+                langRow.Widgets.Add(langBox);
+
+            body.Widgets.Add(langRow);
 
             body.Widgets.Add(new Label
             {

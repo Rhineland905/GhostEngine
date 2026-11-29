@@ -11,6 +11,7 @@ using Myra;
 using Myra.Graphics2D.UI;
 using System;
 using System.Diagnostics;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Xml.Linq;
 using static GhostEngine.DesktopGL.Editor.Config.SaveLoadConfig;
@@ -112,6 +113,7 @@ namespace GhostEngine.DesktopGL.Editor
             //LoadData
             var currentSettings = SaveLoadConfig.LoadData();
             Localization.load(currentSettings.Lang);
+            Localization.LangType = currentSettings.Lang;
             ButtonsEventsSettings.DarkMode = currentSettings.IsDarkMode;
             ButtonsEventsSettings.UpdateGlobalStylesheet(currentSettings.IsDarkMode);
             ButtonsEvents.PathLastProject = currentSettings.PathLastProject;
@@ -181,10 +183,11 @@ namespace GhostEngine.DesktopGL.Editor
 
         protected override void OnExiting(object sender, ExitingEventArgs args)
         {
-            SaveLoadConfig.SaveData(new EngineData { 
+            SaveLoadConfig.SaveData(new EngineData {
                 IsDarkMode = ButtonsEventsSettings.DarkMode,
                 PathLastProject = ButtonsEvents.PathLastProject,
-                PathLastLevel = ButtonsEvents.PathLastSaveLevel
+                PathLastLevel = ButtonsEvents.PathLastSaveLevel,
+                Lang = Path.GetFileNameWithoutExtension( Localization.LangType)
 
             });
             

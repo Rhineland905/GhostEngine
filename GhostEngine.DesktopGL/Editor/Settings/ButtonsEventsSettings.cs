@@ -9,6 +9,7 @@ using Myra.Graphics2D.UI.File;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -157,10 +158,16 @@ namespace GhostEngine.DesktopGL.Editor.Settings
         public static void ApplyButton()
         {
             ButtonsEventsSettings.UpdateGlobalStylesheet(ButtonsEventsSettings.DarkMode);
+            Localization.load(Localization.LangType);
             ButtonsEventsSettings.RefreshUI();
 
             ButtonsEvents.SettingsWindowInstance = null;
             ButtonsEvents.HandleMenuEvent("Settings");
+        }
+        public static void ChangeLang(int type)
+        {
+            string[] lan = Localization.GetAllLang();
+            Localization.LangType = Path.GetFileNameWithoutExtension(lan[type]);
         }
         
     }

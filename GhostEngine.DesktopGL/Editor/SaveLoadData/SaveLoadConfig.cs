@@ -17,7 +17,7 @@ namespace GhostEngine.DesktopGL.Editor.Config
             public bool IsDarkMode { get; set; } = true;
             public string PathLastProject { get; set; }
             public string PathLastLevel { get; set; }
-            public string Lang { get; set; } = "uk";
+            public string Lang { get; set; } = "en";
 
         }
 
