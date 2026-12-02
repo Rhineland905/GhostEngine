@@ -3,12 +3,14 @@ using GhostEngine.DesktopGL.Editor.Model;
 using GhostEngine.DesktopGL.Editor.SaveLoadData;
 using GhostEngine.DesktopGL.Editor.Settings;
 using GhostEngine.DesktopGL.Editor.UI;
+using GhostEngine.DesktopGL.GameEngine;
 using Microsoft.Xna.Framework;
 using Myra;
 using Myra.Graphics2D.UI;
 using Myra.Graphics2D.UI.File;
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics;
 using System.IO;
 
 namespace GhostEngine.DesktopGL.Editor
@@ -200,6 +202,22 @@ namespace GhostEngine.DesktopGL.Editor
                     MyraEnvironment.Game.Exit();
                     break;
             }
+            
+        }
+        public static void PlayButton()
+        {
+            if (string.IsNullOrEmpty(PathLastSaveLevel)) { FileMenu("Save"); return; }
+            if (!SaveLevel.Save(EditorState.CurrentLevel, PathLastSaveLevel))
+            {
+                MessageBox.ShowError(Localization.Get("ButtonsEvents.CouldSaveTheLevelTo") + PathLastSaveLevel);
+                return;
+            }
+            EditorState.CurrentLevel.IsDirty = false;
+            var info = new ProcessStartInfo(Environment.ProcessPath);
+            info.ArgumentList.Add("--play");
+            info.ArgumentList.Add(PathLastSaveLevel);
+            Process.Start(info);
+            return;
         }
         
     }

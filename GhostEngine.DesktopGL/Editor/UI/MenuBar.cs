@@ -1,5 +1,8 @@
 ﻿using GhostEngine.DesktopGL.Editor.Settings;
+using Myra.Graphics2D;
+using Myra.Graphics2D.Brushes;
 using Myra.Graphics2D.UI;
+using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +13,7 @@ namespace GhostEngine.DesktopGL.Editor.UI
 {
     internal class MenuBar
     {
-        public static HorizontalMenu CreateMenuBar()
+        public static Panel CreateMenuBar()
         {
             var menu = new HorizontalMenu
             {
@@ -30,7 +33,26 @@ namespace GhostEngine.DesktopGL.Editor.UI
             AddItem(file, "Exit", "MenuBar.Exit", "Alt+F4");
 
             menu.Items.Add(file);
-            return menu;
+
+            var playButton = new Button
+            {
+                Content = new Label { Text = Localization.Get("MenuBar.Play") },
+                HorizontalAlignment = HorizontalAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Center,
+                Padding = new Thickness(12, 2),
+                Margin = new Thickness(0, 0, 8, 0),
+                Background = new SolidBrush(new Color(46, 160, 67)),
+                OverBackground = new SolidBrush(new Color(63, 185, 80)),
+                PressedBackground = new SolidBrush(new Color(35, 134, 54)),
+
+            };
+            playButton.Click += (s, e) => ButtonsEvents.PlayButton();
+
+            var bar = new Panel();
+            bar.Widgets.Add(menu);
+            bar.Widgets.Add(playButton);
+
+            return bar;
         }
         // command never changes (ButtonsEvents and Hotkeys switch on it); only the shown text is translated
         private static void AddItem(MenuItem parent, string command, string textKey, string shortcut)

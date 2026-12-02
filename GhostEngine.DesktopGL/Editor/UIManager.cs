@@ -1,5 +1,8 @@
-using Myra.Graphics2D.UI;
+using GhostEngine.DesktopGL.Editor.Settings;
 using GhostEngine.DesktopGL.Editor.UI;
+using Myra.Graphics2D;
+using Myra.Graphics2D.UI;
+
 
 namespace GhostEngine.DesktopGL.Editor
 {
@@ -17,6 +20,9 @@ namespace GhostEngine.DesktopGL.Editor
             layout.ColumnsProportions.Add(new Proportion(ProportionType.Auto)); // 0: ToolChoice (tool buttons) 
             layout.ColumnsProportions.Add(new Proportion(ProportionType.Auto)); // 1: ToolBar (fixed width)
             layout.ColumnsProportions.Add(new Proportion(ProportionType.Fill)); // 2: WorkSpace
+
+           
+            
 
             //Add MenuBar
             var menu = MenuBar.CreateMenuBar();

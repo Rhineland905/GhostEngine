@@ -1,5 +1,6 @@
 ﻿using GhostEngine;
 using GhostEngine.DesktopGL.Editor;
+using GhostEngine.DesktopGL.GameEngine;
 
 
 internal class Program
@@ -11,7 +12,15 @@ internal class Program
     /// <param name="args">Command-line arguments passed to the application.</param>
     private static void Main(string[] args)
     {
-        var game = new LevelEditor();
-        game.Run();
+        if (args.Length == 2 && args[0] == "--play")
+        {
+            using var game = new GameRunner(args[1]);
+            game.Run();
+        }
+        else
+        {
+            using var editor = new LevelEditor();
+            editor.Run();
+        }
     }
 }
