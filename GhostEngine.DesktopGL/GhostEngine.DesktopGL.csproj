@@ -26,7 +26,6 @@
     <None Update="Content\Status\*.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Content\Lan\" />
     <Folder Include="Content\Status\" />
     <Folder Include="Editor\Model\Objects\" />
     <Folder Include="Editor\Model\Tile\" />

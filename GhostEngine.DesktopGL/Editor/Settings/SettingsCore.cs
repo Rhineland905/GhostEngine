@@ -85,7 +85,7 @@ namespace GhostEngine.DesktopGL.Editor.Settings
             var langBox = new ComboView { Width = 150 };
             foreach (string item in Localization.GetAllLang())
             {
-                langBox.Widgets.Add(new Label { Text = Path.GetFileNameWithoutExtension(item) });
+                langBox.Widgets.Add(new Label { Text = Localization.GetLangName(Path.GetFileNameWithoutExtension(item)) });
             }
             langBox.SelectedIndex = Localization.GetIndexLang();
             langBox.SelectedIndexChanged += (s, e) =>{

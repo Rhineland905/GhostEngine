@@ -114,6 +114,7 @@ namespace GhostEngine.DesktopGL.Editor
             var currentSettings = SaveLoadConfig.LoadData();
             Localization.load(currentSettings.Lang);
             Localization.LangType = currentSettings.Lang;
+            Localization.LoadAllNameLang();
             ButtonsEventsSettings.DarkMode = currentSettings.IsDarkMode;
             ButtonsEventsSettings.UpdateGlobalStylesheet(currentSettings.IsDarkMode);
             ButtonsEvents.PathLastProject = currentSettings.PathLastProject;
