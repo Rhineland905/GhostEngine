@@ -143,7 +143,7 @@ namespace GhostEngine.DesktopGL.Editor.Settings
 
             applyButton.Click += (s, e) =>
             {
-                SaveData(new EngineData { IsDarkMode = ButtonsEventsSettings.DarkMode });
+                SaveData();
                 window.Close();
                 SettingsWindowInstance = null;
                 ButtonsEventsSettings.ApplyButton();

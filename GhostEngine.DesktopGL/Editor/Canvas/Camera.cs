@@ -13,6 +13,7 @@ namespace GhostEngine.DesktopGL.Editor.Canvas
 
         public static void ZoomAt(int wheelDelta, Point mouse, Rectangle area)
         {
+            
             var before = ScreenToWorld(mouse, area);
          
             Zoom *= wheelDelta > 0 ? 1.1f : 1f / 1.1f;

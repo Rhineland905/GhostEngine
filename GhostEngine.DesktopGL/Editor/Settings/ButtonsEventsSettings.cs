@@ -24,7 +24,7 @@ namespace GhostEngine.DesktopGL.Editor.Settings
         public static Desktop DesktopInstance { get; set; }
         public static bool DarkMode { get; set; }
 
-        private static TextureRegion _radioOff, _radioOn, _closeImage;
+        private static TextureRegion _radioOff, _radioOn, _closeImage, _folderIcon, _driveIcon;
 
         public static Color AccentColor { get; private set; }
         public static Color AccentHoverColor { get; private set; }
@@ -142,6 +142,70 @@ namespace GhostEngine.DesktopGL.Editor.Settings
                 close.Image = new ColoredRegion(_closeImage, textColor);
                 close.OverImage = new ColoredRegion(_closeImage, accentColor);
                 close.PressedImage = new ColoredRegion(_closeImage, accentColor);
+            }
+
+            // FileDialog has its own style (not WindowStyle), so it stayed dark in the light theme
+            var fileDialog = sheet.FileDialogStyle;
+            fileDialog.Background = windowBrush;
+            fileDialog.Border = accentBrush;
+            fileDialog.BorderThickness = new Thickness(1);
+            if (fileDialog.TitleStyle != null) fileDialog.TitleStyle.TextColor = textColor;
+            fileDialog.SelectionBackground = selectionBrush;
+            fileDialog.SelectionHoverBackground = hoverBrush;
+            var fileDialogClose = fileDialog.CloseButtonStyle?.ImageStyle;
+            if (_closeImage != null && fileDialogClose != null)
+            {
+                fileDialogClose.Image = new ColoredRegion(_closeImage, textColor);
+                fileDialogClose.OverImage = new ColoredRegion(_closeImage, accentColor);
+                fileDialogClose.PressedImage = new ColoredRegion(_closeImage, accentColor);
+            }
+
+            // Folder and drive icons are white by default and invisible on the light window
+            _folderIcon ??= fileDialog.IconFolder as TextureRegion;
+            _driveIcon ??= fileDialog.IconDrive as TextureRegion;
+            if (_folderIcon != null) fileDialog.IconFolder = new ColoredRegion(_folderIcon, textColor);
+            if (_driveIcon != null) fileDialog.IconDrive = new ColoredRegion(_driveIcon, textColor);
+
+            // TextBox (path and file name in FileDialog, numbers in SpinButton)
+            sheet.TextBoxStyle.Background = new SolidBrush(inputBackgroundColor);
+            sheet.TextBoxStyle.Border = borderBrush;
+            sheet.TextBoxStyle.BorderThickness = new Thickness(1);
+            sheet.TextBoxStyle.TextColor = textColor;
+            sheet.TextBoxStyle.DisabledTextColor = dimTextColor;
+            sheet.TextBoxStyle.Selection = selectionBrush;
+
+            // ListView (drive list on the left of FileDialog)
+            var listItem = sheet.ListBoxStyle.ListItemStyle;
+            if (listItem != null)
+            {
+                listItem.Background = null;
+                listItem.OverBackground = hoverBrush;
+                listItem.PressedBackground = selectionBrush;
+            }
+
+            // ComboView (language list in Settings): the box and its drop-down list
+            var combo = sheet.ComboBoxStyle;
+            combo.Background = new SolidBrush(inputBackgroundColor);
+            combo.OverBackground = new SolidBrush(inputBackgroundColor);
+            combo.PressedBackground = new SolidBrush(inputBackgroundColor);
+            combo.Border = borderBrush;
+            combo.OverBorder = accentBrush;
+            combo.PressedBorder = accentBrush;
+            combo.BorderThickness = new Thickness(1);
+            combo.Padding = new Thickness(6, 2);
+            if (combo.LabelStyle != null) combo.LabelStyle.TextColor = textColor;
+            if (combo.ListBoxStyle != null)
+            {
+                combo.ListBoxStyle.Background = surfaceBrush;
+                combo.ListBoxStyle.Border = borderBrush;
+                combo.ListBoxStyle.BorderThickness = new Thickness(1);
+                var comboItem = combo.ListBoxStyle.ListItemStyle;
+                if (comboItem != null)
+                {
+                    comboItem.Background = null;
+                    comboItem.OverBackground = hoverBrush;
+                    comboItem.PressedBackground = selectionBrush;
+                }
             }
 
             // Background

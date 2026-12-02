@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GhostEngine.DesktopGL.Editor.Settings;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
@@ -21,8 +22,24 @@ namespace GhostEngine.DesktopGL.Editor.Config
 
         }
 
-        public static void SaveData(EngineData settings)
+        public static void SaveData()
         {
+            string lang;
+            if (Path.GetFileNameWithoutExtension(Localization.LangType) == null)
+            {
+                lang = "en";
+            } else {
+                lang = Path.GetFileNameWithoutExtension(Localization.LangType);
+            }
+
+            EngineData Data = (new EngineData
+            {
+                IsDarkMode = ButtonsEventsSettings.DarkMode,
+                PathLastProject = ButtonsEvents.PathLastProject,
+                PathLastLevel = ButtonsEvents.PathLastSaveLevel,
+                Lang = lang
+
+            });
 
             string directoryPath = Path.GetDirectoryName(DataFilePath);
             
@@ -33,7 +50,7 @@ namespace GhostEngine.DesktopGL.Editor.Config
             }
 
             var options = new JsonSerializerOptions { WriteIndented = true };
-            string jsonString = JsonSerializer.Serialize(settings, options);
+            string jsonString = JsonSerializer.Serialize(Data, options);
             
             File.WriteAllText(DataFilePath, jsonString);
         }
@@ -61,11 +78,7 @@ namespace GhostEngine.DesktopGL.Editor.Config
         {
             if (!File.Exists(DataFilePath))
             {
-                var defaultData = new EngineData
-                {
-                    IsDarkMode = false
-                };
-                SaveData(defaultData); 
+                SaveData(); 
             }
         }
         private static void DataError()
@@ -73,5 +86,6 @@ namespace GhostEngine.DesktopGL.Editor.Config
             File.Delete(DataFilePath);
             Check();
         }
+        
     }
 }

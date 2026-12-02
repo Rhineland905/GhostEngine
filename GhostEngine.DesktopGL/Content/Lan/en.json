@@ -50,8 +50,8 @@
   "SettingsCore.Cancel": "Cancel",
   "SettingsCore.Apply": "Apply",
 
-  "CreateNew.ThisFolderAlreadyExists": "This folder already exists"
+  "CreateNew.ThisFolderAlreadyExists": "This folder already exists",
 
-
+  "MenuBar.Play": "Play"
 }
     

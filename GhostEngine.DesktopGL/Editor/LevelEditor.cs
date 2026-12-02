@@ -164,6 +164,7 @@ namespace GhostEngine.DesktopGL.Editor
         {
             //Mouse
             var mouse = Mouse.GetState();
+            if (ButtonsEvents.DesktopInstance?.HasModalWidget == true) return;
             PlacementTool.Update(mouse, _previousMouse,IsActive);
             _previousMouse = mouse;
 
@@ -184,13 +185,7 @@ namespace GhostEngine.DesktopGL.Editor
 
         protected override void OnExiting(object sender, ExitingEventArgs args)
         {
-            SaveLoadConfig.SaveData(new EngineData {
-                IsDarkMode = ButtonsEventsSettings.DarkMode,
-                PathLastProject = ButtonsEvents.PathLastProject,
-                PathLastLevel = ButtonsEvents.PathLastSaveLevel,
-                Lang = Path.GetFileNameWithoutExtension( Localization.LangType)
-
-            });
+            SaveLoadConfig.SaveData();
             
             base.OnExiting(sender, args);
         }

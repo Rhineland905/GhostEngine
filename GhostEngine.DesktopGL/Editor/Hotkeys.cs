@@ -43,7 +43,10 @@ namespace GhostEngine.DesktopGL.Editor
             {
                 return;
             }
-
+            if (JustPressed(Keys.F5))
+            {
+                ButtonsEvents.PlayButton();
+            }
         }
         private static bool JustPressed(Keys key) { 
             return _current.IsKeyDown(key) && _previous.IsKeyUp(key);
