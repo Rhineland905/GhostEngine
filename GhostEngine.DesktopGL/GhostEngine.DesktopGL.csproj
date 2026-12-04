@@ -29,5 +29,6 @@
     <Folder Include="Content\Status\" />
     <Folder Include="Editor\Model\Objects\" />
     <Folder Include="Editor\Model\Tile\" />
+    <Folder Include="GameEngine\World\" />
   </ItemGroup>
 </Project>

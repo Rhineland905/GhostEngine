@@ -7,6 +7,9 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
 {
     internal static class LevelRenderer
     {
+        // one tile in pixels; must match the editor grid (Editor GridRenderer.CellSize = 32)
+        public const int CellSize = 32;
+
         public static void Draw(SpriteBatch spriteBatch, Texture2D pixel, Level level)
         {
             if (level == null)
@@ -14,7 +17,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
                 return;
             }
 
-            int size = GridRenderer.CellSize;
+            int size = CellSize;
 
             for (int y = 0; y < level.Height; y++)
             {
@@ -34,7 +37,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
     
     
 
-        // Objects go on top of tiles and the grid; drawn smaller than a cell so they stand out from tiles
+        // Objects go on top of tiles; drawn smaller than a cell so they stand out from tiles
         public static void DrawObjects(SpriteBatch spriteBatch, Texture2D pixel, Level level)
         {
             if (level == null)
@@ -42,7 +45,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
                 return;
             }
 
-            int size = GridRenderer.CellSize;
+            int size = CellSize;
             int inset = size / 5;
 
             foreach (GameObject gameObject in level.Objects)

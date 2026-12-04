@@ -1,6 +1,8 @@
-﻿using GhostEngine.DesktopGL.GameEngine.Model;
+﻿using GhostEngine.DesktopGL.GameEngine.Canvas;
+using GhostEngine.DesktopGL.GameEngine.Entities;
+using GhostEngine.DesktopGL.GameEngine.Input;
+using GhostEngine.DesktopGL.GameEngine.Model;
 using GhostEngine.DesktopGL.GameEngine.SaveLoadData;
-using GhostEngine.DesktopGL.GameEngine.Canvas;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -21,6 +23,8 @@ namespace GhostEngine.DesktopGL.GameEngine
 
         private SpriteBatch _spriteBatch;
         private Texture2D _pixel;
+
+        private Player _player;
 
         private int windowW, windowH, monitorH, monitorW;
         private bool isFullscreen = false;
@@ -77,6 +81,7 @@ namespace GhostEngine.DesktopGL.GameEngine
         {
             base.Initialize();
             _level = LoadLevel.Load(_levelPath);
+            _player = Player.GetPlayerData(_level);
         }
         protected override void LoadContent()
         {
@@ -85,12 +90,21 @@ namespace GhostEngine.DesktopGL.GameEngine
             _pixel.SetData(new[] { Color.White });
         }
 
+        protected override void Update(GameTime gameTime)
+        {
+            //Keyboard
+            Player.Update(_level);
+
+            base.Update(gameTime);
+        }
+
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             _spriteBatch.Begin();
             LevelRenderer.Draw(_spriteBatch, _pixel, _level);
+            _player.Draw(_spriteBatch, _pixel);
             LevelRenderer.DrawObjects(_spriteBatch, _pixel, _level);
             _spriteBatch.End();
 

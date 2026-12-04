@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "GhostEngine.DesktopGL": {
+      "commandName": "Project"
+    },
+    "Profile 1": {
+      "commandName": "Project",
+      "commandLineArgs": "--play \"\"C:\\Games\\test\\Levels\\12.json\"\""
+    }
+  }
+}
