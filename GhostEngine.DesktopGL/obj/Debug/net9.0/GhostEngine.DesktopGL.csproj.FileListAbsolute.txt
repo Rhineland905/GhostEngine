@@ -75,3 +75,4 @@ C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\De
 C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Lan\hr.json
 C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Lan\ua.json
 C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Lan\LangName.json
+C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Fonts\PressStart2P-Regular.ttf

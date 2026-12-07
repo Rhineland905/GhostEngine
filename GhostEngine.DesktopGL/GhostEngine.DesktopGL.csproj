@@ -13,6 +13,7 @@
     <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*" />
     <PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.*" />
     <PackageReference Include="Myra" Version="1.6.6" />
+	 <PackageReference Include="FontStashSharp.MonoGame" Version="1.6.0" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Content/Icon.bmp">
@@ -20,12 +21,14 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+	<None Update="Content\Fonts\*.ttf" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Content\Buttons\Black\*.png" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Content\Buttons\White\*.png" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Content\Lan\*.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Content\Status\*.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Content\Fonts\" />
     <Folder Include="Content\Status\" />
     <Folder Include="Editor\Model\Objects\" />
     <Folder Include="Editor\Model\Tile\" />

@@ -8,8 +8,9 @@
     ".NETCoreApp,Version=v9.0": {
       "GhostEngine/1.0.0": {
         "dependencies": {
-          "MonoGame.Content.Builder.Task": "3.8.5.1",
-          "MonoGame.Framework.DesktopGL": "3.8.5.1",
+          "FontStashSharp.MonoGame": "1.6.0",
+          "MonoGame.Content.Builder.Task": "3.8.6.1",
+          "MonoGame.Framework.DesktopGL": "3.8.6.1",
           "Myra": "1.6.6"
         },
         "runtime": {
@@ -66,8 +67,8 @@
           }
         }
       },
-      "MonoGame.Content.Builder.Task/3.8.5.1": {},
-      "MonoGame.Framework.DesktopGL/3.8.5.1": {
+      "MonoGame.Content.Builder.Task/3.8.6.1": {},
+      "MonoGame.Framework.DesktopGL/3.8.6.1": {
         "dependencies": {
           "MonoGame.Library.OpenAL": "1.24.3.4",
           "MonoGame.Library.SDL": "2.32.10.2",
@@ -75,8 +76,8 @@
         },
         "runtime": {
           "lib/net8.0/MonoGame.Framework.dll": {
-            "assemblyVersion": "3.8.5.1",
-            "fileVersion": "3.8.5.1"
+            "assemblyVersion": "3.8.6.1",
+            "fileVersion": "3.8.6.1"
           }
         }
       },
@@ -283,19 +284,19 @@
       "path": "fontstashsharp.rasterizers.stbtruetypesharp/1.2.9",
       "hashPath": "fontstashsharp.rasterizers.stbtruetypesharp.1.2.9.nupkg.sha512"
     },
-    "MonoGame.Content.Builder.Task/3.8.5.1": {
+    "MonoGame.Content.Builder.Task/3.8.6.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-9isFjZSi87Fy8Hv0qLeol27xUNdt3EzGYdBabR/qHVT7ujVGebWQzfgjDhJaT3M8tJEazpeA+ftYAgokmIZUbQ==",
-      "path": "monogame.content.builder.task/3.8.5.1",
-      "hashPath": "monogame.content.builder.task.3.8.5.1.nupkg.sha512"
+      "sha512": "sha512-wws1EDor7JEOfQ+YgpOznZyZsl3KD6hdbUG+OfIha6tWiKLwNkz4qPS5+stI5GMfwzuv0QiE32XemLOs7fBoNw==",
+      "path": "monogame.content.builder.task/3.8.6.1",
+      "hashPath": "monogame.content.builder.task.3.8.6.1.nupkg.sha512"
     },
-    "MonoGame.Framework.DesktopGL/3.8.5.1": {
+    "MonoGame.Framework.DesktopGL/3.8.6.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-za6tOSYT2xpks932wU/WcpPu2xkUyKwn251gkRuiJ/3XPZBdwds7RPXRhtcrZGnZ2jtjtwh4upRLd+EGrrWtFw==",
-      "path": "monogame.framework.desktopgl/3.8.5.1",
-      "hashPath": "monogame.framework.desktopgl.3.8.5.1.nupkg.sha512"
+      "sha512": "sha512-jhwekPAUveWBg+qq1hMco0Hc/HKjm65ebEFJAa4BOWVhFEhmQABH0Pmza+/FcVa1PyKo0l0/GLJYPD5Ku+V63A==",
+      "path": "monogame.framework.desktopgl/3.8.6.1",
+      "hashPath": "monogame.framework.desktopgl.3.8.6.1.nupkg.sha512"
     },
     "MonoGame.Library.OpenAL/1.24.3.4": {
       "type": "package",

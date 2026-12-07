@@ -1,17 +1,13 @@
 ﻿using GhostEngine.DesktopGL.GameEngine.Canvas;
 using GhostEngine.DesktopGL.GameEngine.Entities;
-using GhostEngine.DesktopGL.GameEngine.Input;
 using GhostEngine.DesktopGL.GameEngine.Model;
 using GhostEngine.DesktopGL.GameEngine.SaveLoadData;
+using GhostEngine.DesktopGL.GameEngine.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
+
 
 namespace GhostEngine.DesktopGL.GameEngine
 {
@@ -32,6 +28,10 @@ namespace GhostEngine.DesktopGL.GameEngine
         private const int MinWindowWidth = 800;
         private const int MinWindowHeight = 500;
         private readonly RasterizerState _scissorState = new RasterizerState { ScissorTestEnable = true };
+
+        private List<Coin> _coins = new List<Coin>();
+        private int _score;
+        private Hud _hud = new Hud();
 
 
         public GameRunner(string levelPath)
@@ -81,20 +81,35 @@ namespace GhostEngine.DesktopGL.GameEngine
         {
             base.Initialize();
             _level = LoadLevel.Load(_levelPath);
-            _player = Player.GetPlayerData(_level);
+            int s = LevelRenderer.CellSize;
+            _player = new Player(Vector2.Zero);
+
+            foreach (var item in _level.Objects)
+            {
+                var pos = new Vector2(item.Cell.X * s, item.Cell.Y * s);
+                if (item.Definition.Id == 1)
+                {
+                    _player = new Player(pos);
+                } else if (item.Definition.Id == 4)
+                {
+                    _coins.Add(new Coin(pos));
+                }
+            }
         }
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _pixel = new Texture2D(GraphicsDevice, 1, 1);
             _pixel.SetData(new[] { Color.White });
+            _hud.Load();
         }
 
         protected override void Update(GameTime gameTime)
         {
             //Keyboard
-            Player.Update(_level);
-
+            _player.Update(_level);
+            _score += _coins.RemoveAll(c => c.Bounds.Intersects(_player.Bounds));
+            
             base.Update(gameTime);
         }
 
@@ -105,12 +120,17 @@ namespace GhostEngine.DesktopGL.GameEngine
             _spriteBatch.Begin();
             LevelRenderer.Draw(_spriteBatch, _pixel, _level);
             _player.Draw(_spriteBatch, _pixel);
+
+            foreach (var item in _coins)
+            {
+               item.Draw(_spriteBatch, _pixel);
+            }
+
             LevelRenderer.DrawObjects(_spriteBatch, _pixel, _level);
+            _hud.Draw(_spriteBatch, _pixel, _score);
             _spriteBatch.End();
 
             base.Draw(gameTime);
-
-
         }
     }
 }

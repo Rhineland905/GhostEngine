@@ -50,6 +50,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
 
             foreach (GameObject gameObject in level.Objects)
             {
+                if (gameObject.Definition.Id == 1 || gameObject.Definition.Id == 4) continue;
                 var cell = new Rectangle(gameObject.Cell.X * size, gameObject.Cell.Y * size, size, size);
                 
 

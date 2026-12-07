@@ -20,22 +20,26 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
 
         private const int speed = 5;
 
-        private const int jumpUp = 10;
+        private const int jumpUp = 15;
+        private static bool IsOnGround=true;
+
+        private const float gravity = 0.5f;
+        private const float maxFall = 10;
 
 
-        public static bool IsOnGround = false;
         public const int Size = 24;
 
 
-        private static Rectangle Bounds => new Rectangle((int)Position.X, (int)Position.Y, Size, Size);
+        public Rectangle Bounds => new Rectangle((int)Position.X, (int)Position.Y, Size, Size);
         public Player(Vector2 start) { 
             Position = start;
         }
 
-        public static void Update(Level level)
+        public void Update(Level level)
         {
-            int s = LevelRenderer.CellSize;
+          
 
+            Velocity.X = 0;
             if (InputState.JustPressed(Keys.W) && IsOnGround)
             {
                 Velocity.Y = -jumpUp;
@@ -46,28 +50,48 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             if (InputState.IsDown(Keys.A)) { 
                 Velocity.X = -speed;
             }
-            if (TileCollider.Hits(level,Bounds))
+            Velocity.Y = Math.Min(Velocity.Y + gravity, maxFall);
+
+            Position.X += Velocity.X;
+            if (TileCollider.Hits(level, Bounds))
             {
-                Position.Y -= 1;
+                int dir = 0;
+                if (Velocity.X > 0)
+                {
+                    dir = -1;
+                }
+                else
+                {
+                    dir = 1;
+                }
+                
+                while (TileCollider.Hits(level, Bounds)) {
+                    Position.X += dir;
+                } 
+                Velocity.X = 0;
+            }
+            
+            IsOnGround = false;
+            Position.Y += Velocity.Y;
+            if (TileCollider.Hits(level, Bounds))
+            {
+                int dir = 0;
+                if (Velocity.Y > 0)
+                {
+                    dir = -1;
+                }
+                else {
+                    dir = 1;
+                }
+                while (TileCollider.Hits(level, Bounds)) {
+                    Position.Y += dir;
+                }
+                
+                if (Velocity.Y > 0) IsOnGround = true;
                 Velocity.Y = 0;
-                IsOnGround = true;
-            }
-            else {
-                IsOnGround = false;
-            }
-           
-
-
-            if (!IsOnGround)
-            {
-                Velocity.Y += 0.5f;
-                Velocity.Y = Math.Min(Velocity.Y, 10);
             }
 
-            
-            
-            Position += Velocity;
-            Velocity.X = 0;
+
 
         }
 
@@ -76,17 +100,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             sb.Draw(pixel, new Rectangle((int)Position.X, (int)Position.Y, Size, Size), Color.Red);
         }
 
-        public static Player GetPlayerData(Level level)
-        {
-            foreach (var i in level.Objects)
-            {
-                if (i.Definition.Id == 1)
-                {
-                    return new Player(new Vector2(i.Cell.X * LevelRenderer.CellSize, i.Cell.Y * LevelRenderer.CellSize));
-                }
-            }
-            return new Player(Vector2.Zero);
-        }
+        
 
     }
 }
