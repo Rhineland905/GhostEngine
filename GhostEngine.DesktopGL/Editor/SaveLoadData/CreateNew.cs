@@ -24,6 +24,7 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
                 Directory.CreateDirectory(path);
                 Directory.CreateDirectory(path + "\\Content");
                 Directory.CreateDirectory(path + "\\Levels");
+                Directory.CreateDirectory(path + "\\Lang");
             }
             catch (Exception ex) { MessageBox.ShowError(ex.Message); }
             
