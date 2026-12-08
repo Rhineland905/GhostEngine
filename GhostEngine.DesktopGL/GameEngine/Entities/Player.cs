@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,6 +18,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
     {
         public static Vector2 Position;
         public static Vector2 Velocity;
+        private Vector2 _spawn;
 
         private const int speed = 5;
 
@@ -26,18 +28,22 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
         private const float gravity = 0.5f;
         private const float maxFall = 10;
 
-
         public const int Size = 24;
 
+        public int Hp { get; set; } = 3;
+        public const int MaxHp = 3;
+        public bool IsDead = false;
+        private float _invincible;
 
         public Rectangle Bounds => new Rectangle((int)Position.X, (int)Position.Y, Size, Size);
         public Player(Vector2 start) { 
             Position = start;
+            _spawn = start;
         }
 
-        public void Update(Level level)
+        public void Update(Level level,int levelHeight)
         {
-          
+            if (_invincible > 0) _invincible -= 1f / 60;
 
             Velocity.X = 0;
             if (InputState.JustPressed(Keys.W) && IsOnGround)
@@ -90,7 +96,12 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
                 if (Velocity.Y > 0) IsOnGround = true;
                 Velocity.Y = 0;
             }
-
+            
+            if(Position.Y == levelHeight-Size)
+            {
+                Respawn();
+                TakeDamage(1);
+            }
 
 
         }
@@ -100,7 +111,22 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             sb.Draw(pixel, new Rectangle((int)Position.X, (int)Position.Y, Size, Size), Color.Red);
         }
 
-        
+        public void TakeDamage(int amount)
+        {
+            if (IsDead || _invincible > 0) return;
+            Hp -= amount;
+            _invincible = 1f;
+            if (Hp <= 0) { 
+                Hp = 0; 
+                IsDead = true; 
+            }
+        }
+        public void Respawn()
+        {
+            Position = _spawn;
+            Velocity = Vector2.Zero;   
+            IsOnGround = false;
+        }
 
     }
 }

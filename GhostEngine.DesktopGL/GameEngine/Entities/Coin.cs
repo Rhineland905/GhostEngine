@@ -3,6 +3,7 @@ using GhostEngine.DesktopGL.GameEngine.Canvas;
 using GhostEngine.DesktopGL.GameEngine.Model;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 
 namespace GhostEngine.DesktopGL.GameEngine.Entities
 {
@@ -17,9 +18,12 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
 
         public const int Size = 24;
 
-        public void Draw(SpriteBatch sb, Texture2D pixel)
+        public void Draw(SpriteBatch sb, Texture2D sheet, float time)
         {
-            sb.Draw(pixel, Bounds, Color.Gold);
+            int bob = (int)(Math.Sin(time * 4 + Position.X * 0.1f) * 3);
+            var dest = new Rectangle(Bounds.X, Bounds.Y + bob, Bounds.Width, Bounds.Height);
+
+            sb.Draw(sheet, dest, new Rectangle(41 * 16, 3 * 16, 16, 16), Color.White);
         }
 
     }

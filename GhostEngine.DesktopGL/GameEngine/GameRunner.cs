@@ -7,6 +7,8 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using System.IO;
+
 
 
 namespace GhostEngine.DesktopGL.GameEngine
@@ -16,7 +18,6 @@ namespace GhostEngine.DesktopGL.GameEngine
         private GraphicsDeviceManager _graphics;
         private Level _level;
         private string _levelPath;
-
         private SpriteBatch _spriteBatch;
         private Texture2D _pixel;
 
@@ -33,7 +34,7 @@ namespace GhostEngine.DesktopGL.GameEngine
         private int _score;
         private Hud _hud = new Hud();
 
-
+        private Camera _camera = new Camera();
         public GameRunner(string levelPath)
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -98,16 +99,19 @@ namespace GhostEngine.DesktopGL.GameEngine
         }
         protected override void LoadContent()
         {
+            string sheetPath = Path.Combine(AppContext.BaseDirectory, "Content", "UI", "sheet.png");
+            
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _pixel = new Texture2D(GraphicsDevice, 1, 1);
             _pixel.SetData(new[] { Color.White });
-            _hud.Load();
+            _hud.Load(GraphicsDevice);
         }
 
         protected override void Update(GameTime gameTime)
         {
             //Keyboard
-            _player.Update(_level);
+            _player.Update(_level, _level.Height * LevelRenderer.CellSize);
+            _camera.Follow(_player.Bounds, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height, _level.Width * LevelRenderer.CellSize, _level.Height * LevelRenderer.CellSize);
             _score += _coins.RemoveAll(c => c.Bounds.Intersects(_player.Bounds));
             
             base.Update(gameTime);
@@ -117,17 +121,20 @@ namespace GhostEngine.DesktopGL.GameEngine
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
-            _spriteBatch.Begin();
-            LevelRenderer.Draw(_spriteBatch, _pixel, _level);
+            _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _camera.Transform);
+            LevelRenderer.Draw(_spriteBatch, Hud._sheet, _pixel, _level);
             _player.Draw(_spriteBatch, _pixel);
-
+            float t = (float)gameTime.TotalGameTime.TotalSeconds;
             foreach (var item in _coins)
             {
-               item.Draw(_spriteBatch, _pixel);
+                item.Draw(_spriteBatch, Hud._sheet, t);
             }
 
             LevelRenderer.DrawObjects(_spriteBatch, _pixel, _level);
+            _spriteBatch.End();
+            _spriteBatch.Begin();
             _hud.Draw(_spriteBatch, _pixel, _score);
+            _hud.DrawHeart(_spriteBatch,_player.Hp,Player.MaxHp, GraphicsDevice.Viewport.Width);
             _spriteBatch.End();
 
             base.Draw(gameTime);
