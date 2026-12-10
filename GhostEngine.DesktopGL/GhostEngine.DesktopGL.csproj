@@ -27,6 +27,7 @@
     <None Update="Content\Lan\*.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Content\Status\*.png" CopyToOutputDirectory="PreserveNewest" />
 	<None Update="Content\UI\*.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Content\Sprites\**\*.png" CopyToOutputDirectory="PreserveNewest" />	  
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Content\Fonts\" />

@@ -33,6 +33,7 @@ namespace GhostEngine.DesktopGL.GameEngine
         private List<Coin> _coins = new List<Coin>();
         private int _score;
         private Hud _hud = new Hud();
+        private Assets _assets = new Assets();
 
         private Camera _camera = new Camera();
         public GameRunner(string levelPath)
@@ -100,7 +101,7 @@ namespace GhostEngine.DesktopGL.GameEngine
         protected override void LoadContent()
         {
             string sheetPath = Path.Combine(AppContext.BaseDirectory, "Content", "UI", "sheet.png");
-            
+            _assets.Load(GraphicsDevice);
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _pixel = new Texture2D(GraphicsDevice, 1, 1);
             _pixel.SetData(new[] { Color.White });
@@ -122,19 +123,19 @@ namespace GhostEngine.DesktopGL.GameEngine
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _camera.Transform);
-            LevelRenderer.Draw(_spriteBatch, Hud._sheet, _pixel, _level);
+            LevelRenderer.Draw(_spriteBatch, _assets, _pixel, _level);
             _player.Draw(_spriteBatch, _pixel);
             float t = (float)gameTime.TotalGameTime.TotalSeconds;
             foreach (var item in _coins)
             {
-                item.Draw(_spriteBatch, Hud._sheet, t);
+                item.Draw(_spriteBatch, _assets.Coin, t);
             }
 
-            LevelRenderer.DrawObjects(_spriteBatch, _pixel, _level);
+          
             _spriteBatch.End();
             _spriteBatch.Begin();
             _hud.Draw(_spriteBatch, _pixel, _score);
-            _hud.DrawHeart(_spriteBatch,_player.Hp,Player.MaxHp, GraphicsDevice.Viewport.Width);
+            _hud.DrawHeart(_spriteBatch,_player.Hp,Player.MaxHp, GraphicsDevice.Viewport.Width,_assets.Heart);
             _spriteBatch.End();
 
             base.Draw(gameTime);

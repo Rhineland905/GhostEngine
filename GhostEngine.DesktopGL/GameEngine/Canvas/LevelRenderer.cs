@@ -12,7 +12,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
         // one tile in pixels; must match the editor grid (Editor GridRenderer.CellSize = 32)
         public const int CellSize = 32;
 
-        public static void Draw(SpriteBatch spriteBatch, Texture2D sheet, Texture2D pixel, Level level)
+        public static void Draw(SpriteBatch spriteBatch, Assets assets, Texture2D pixel, Level level)
         {
             if (level == null) return;
 
@@ -28,16 +28,14 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
                     Point src = new Point();
                     switch (tile.Id) {
                         case 1:
-                            src = autotiling(level, x, y);
-                            spriteBatch.Draw(sheet, cell, new Rectangle(src.X * 16, src.Y * 16, 16, 16), Color.White); //Floar
+                            autotiling(level, x, y, assets.Floor).Draw(spriteBatch, cell, Color.White);
+
                             break;
                         case 2:
-                            src = new Point(18, 5);
-                            spriteBatch.Draw(sheet, cell, new Rectangle(src.X * 16, src.Y * 16, 16, 16), Color.White); //Platform
+                             //Platform
                             break;
                         case 3:
-                            src = new Point(22, 0);
-                            spriteBatch.Draw(sheet, cell, new Rectangle(src.X * 16, src.Y * 16, 16, 16), Color.White); // Spikes
+                             // Spikes
                             break;
                         default:
                             spriteBatch.Draw(pixel, cell, tile.PreviewColor);
@@ -50,7 +48,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
             }
         }
 
-        private static Point autotiling(Level level,int x, int y)
+        private static Sprite autotiling(Level level,int x, int y,Sprite[,] sprite)
         {
             bool left = false;
             bool right = false;
@@ -75,52 +73,41 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
             {
                 down = true;
             }
-            
-            if (!left)
+            if (!left && !right)
             {
-                col = 18;
-            }else if (!right)
+                col = 3;
+            }
+            else if (!left)
             {
-                col = 20;
-            }else{
-                col = 19;
+                col = 0;
+            }
+            else if (!right)
+            {
+                col = 2;
+            }
+            else
+            {
+                col = 1;
             }
 
-            if (!up){
+            if (!up && !down)
+            {
+                row = 3;
+            }else if (!up){
                 row = 0;
-            } else if (!down)
+            }else if (!down)
             {
                 row = 2;
-            }else
-            {
+            }
+            else{
                 row = 1;
             }
-            if (row == 1 && col == 19) return new Point(-1, -1);
-            return new Point(col, row);
+
+            return sprite[col, row];
 
         }
 
 
-        // Objects go on top of tiles; drawn smaller than a cell so they stand out from tiles
-        public static void DrawObjects(SpriteBatch spriteBatch, Texture2D pixel, Level level)
-        {
-            if (level == null)
-            {
-                return;
-            }
-
-            int size = CellSize;
-            int inset = size / 5;
-
-            foreach (GameObject gameObject in level.Objects)
-            {
-                if (gameObject.Definition.Id == 1 || gameObject.Definition.Id == 4) continue;
-                var cell = new Rectangle(gameObject.Cell.X * size, gameObject.Cell.Y * size, size, size);
-                
-
-                cell.Inflate(-inset, -inset);
-                spriteBatch.Draw(pixel, cell, gameObject.Definition.PreviewColor);
-            }
-        }
+        
     }
 }

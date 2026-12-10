@@ -1,5 +1,5 @@
 ﻿using FontStashSharp;
-
+using GhostEngine.DesktopGL.GameEngine.Canvas;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -27,18 +27,18 @@ namespace GhostEngine.DesktopGL.GameEngine.UI
             _sheet = Texture2D.FromFile(gd, sheetPath);
         }
 
-        public void DrawHeart(SpriteBatch sb, int hp, int maxHp, int screenWidth)
+        public void DrawHeart(SpriteBatch sb, int hp, int maxHp, int screenWidth,Sprite[] sprite)
         {
             int size = 64,gap =4,margin=10;
             for (int i = 0; i < maxHp; i++) {
                 int x = screenWidth - margin - (maxHp - i) * (size + gap);
-                int col;
+                var rect = new Rectangle(x, margin, size, size);
                 if (i < hp) {
-                    col = 39;
+                    sprite[0].Draw(sb,rect,Color.White);
                 }else{
-                    col = 40;
+                    sprite[1].Draw(sb, rect, Color.White);
                 }
-                DrawTile(sb, col, 10, new Rectangle(x, margin, size, size), Color.White);
+                
             }
             
         }
@@ -48,9 +48,6 @@ namespace GhostEngine.DesktopGL.GameEngine.UI
             sb.DrawString(_font, "Coins: " + score, new Vector2(10, 10), Color.White);
         }
 
-        public void DrawTile(SpriteBatch sb, int col, int row, Rectangle dest, Color color)
-        {
-            sb.Draw(_sheet, dest, new Rectangle(col * 16, row * 16, 16, 16), color);
-        }
+        
     }
 }
