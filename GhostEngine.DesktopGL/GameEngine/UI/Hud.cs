@@ -12,8 +12,8 @@ namespace GhostEngine.DesktopGL.GameEngine.UI
 {
     internal class Hud
     {
-        private SpriteFontBase _font;
-        public static Texture2D _sheet;
+        public SpriteFontBase _font;
+        
 
 
         public void Load(GraphicsDevice gd)
@@ -22,9 +22,6 @@ namespace GhostEngine.DesktopGL.GameEngine.UI
             var fontSystem = new FontSystem();
             fontSystem.AddFont(File.ReadAllBytes(paht));
             _font = fontSystem.GetFont(28);
-
-            string sheetPath = Path.Combine(AppContext.BaseDirectory, "Content", "UI", "sheet.png");
-            _sheet = Texture2D.FromFile(gd, sheetPath);
         }
 
         public void DrawHeart(SpriteBatch sb, int hp, int maxHp, int screenWidth,Sprite[] sprite)

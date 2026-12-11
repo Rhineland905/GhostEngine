@@ -15,5 +15,10 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
         {
             sb.Draw(Texture, dest, Source, color);
         }
+        public void Draw(SpriteBatch sb, Rectangle dest, Color color, SpriteEffects flip)
+        {
+            sb.Draw(Texture, dest, Source, color, 0f, Vector2.Zero, flip, 0f);
+        }
+
     }
 }

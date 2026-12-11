@@ -1,10 +1,13 @@
 ﻿using GhostEngine.DesktopGL.GameEngine.Canvas;
 using GhostEngine.DesktopGL.GameEngine.Entities;
+using GhostEngine.DesktopGL.GameEngine.Input;
 using GhostEngine.DesktopGL.GameEngine.Model;
 using GhostEngine.DesktopGL.GameEngine.SaveLoadData;
+using GhostEngine.DesktopGL.GameEngine.Settings;
 using GhostEngine.DesktopGL.GameEngine.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -34,6 +37,13 @@ namespace GhostEngine.DesktopGL.GameEngine
         private int _score;
         private Hud _hud = new Hud();
         private Assets _assets = new Assets();
+
+        private DeathScreen _deathScreen = new DeathScreen();
+
+        //SetingsClass
+        private DeathScreenSettings _deathSettings = new DeathScreenSettings();
+        private PlayerSetting _playerSettings = new PlayerSetting();
+
 
         private Camera _camera = new Camera();
         public GameRunner(string levelPath)
@@ -83,20 +93,9 @@ namespace GhostEngine.DesktopGL.GameEngine
         {
             base.Initialize();
             _level = LoadLevel.Load(_levelPath);
-            int s = LevelRenderer.CellSize;
-            _player = new Player(Vector2.Zero);
+            _player = new Player(Vector2.Zero, _playerSettings);
 
-            foreach (var item in _level.Objects)
-            {
-                var pos = new Vector2(item.Cell.X * s, item.Cell.Y * s);
-                if (item.Definition.Id == 1)
-                {
-                    _player = new Player(pos);
-                } else if (item.Definition.Id == 4)
-                {
-                    _coins.Add(new Coin(pos));
-                }
-            }
+            Restart();
         }
         protected override void LoadContent()
         {
@@ -110,6 +109,18 @@ namespace GhostEngine.DesktopGL.GameEngine
 
         protected override void Update(GameTime gameTime)
         {
+            InputState.Update();
+            if (_player.IsDead)
+            {
+                if (InputState.JustPressed(Keys.Enter)) {
+                    _player.IsDead = !_player.IsDead;
+                    _player.Respawn();
+                    _player.Hp = _player.MaxHp;
+                    _score = 0;
+                    Restart();
+                }
+                return;            
+            }
             //Keyboard
             _player.Update(_level, _level.Height * LevelRenderer.CellSize);
             _camera.Follow(_player.Bounds, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height, _level.Width * LevelRenderer.CellSize, _level.Height * LevelRenderer.CellSize);
@@ -120,12 +131,12 @@ namespace GhostEngine.DesktopGL.GameEngine
 
         protected override void Draw(GameTime gameTime)
         {
+            float t = (float)gameTime.TotalGameTime.TotalSeconds;
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _camera.Transform);
             LevelRenderer.Draw(_spriteBatch, _assets, _pixel, _level);
-            _player.Draw(_spriteBatch, _pixel);
-            float t = (float)gameTime.TotalGameTime.TotalSeconds;
+            _player.Draw(_spriteBatch, _pixel,_assets,t);
             foreach (var item in _coins)
             {
                 item.Draw(_spriteBatch, _assets.Coin, t);
@@ -135,10 +146,35 @@ namespace GhostEngine.DesktopGL.GameEngine
             _spriteBatch.End();
             _spriteBatch.Begin();
             _hud.Draw(_spriteBatch, _pixel, _score);
-            _hud.DrawHeart(_spriteBatch,_player.Hp,Player.MaxHp, GraphicsDevice.Viewport.Width,_assets.Heart);
+            _hud.DrawHeart(_spriteBatch,_player.Hp, _player.MaxHp, GraphicsDevice.Viewport.Width,_assets.Heart);
+
+            if (_player.IsDead)
+            {
+                _deathScreen.Draw(_spriteBatch, _pixel, _hud._font, _deathSettings, _score,
+                                  GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
+            }
+
             _spriteBatch.End();
 
             base.Draw(gameTime);
+        }
+        
+        private void Restart()
+        {
+            int s = LevelRenderer.CellSize;
+            foreach (var item in _level.Objects)
+            {
+                var pos = new Vector2(item.Cell.X * s, item.Cell.Y * s);
+                if (item.Definition.Id == 1)
+                {
+                    _player = new Player(pos, _playerSettings);
+                }
+                else if (item.Definition.Id == 4)
+                {
+                    _coins.Add(new Coin(pos));
+                }
+            }
+
         }
     }
 }

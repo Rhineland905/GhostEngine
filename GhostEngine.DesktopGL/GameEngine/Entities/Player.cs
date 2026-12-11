@@ -2,6 +2,7 @@
 using GhostEngine.DesktopGL.GameEngine.Input;
 using GhostEngine.DesktopGL.GameEngine.Model;
 using GhostEngine.DesktopGL.GameEngine.Physics;
+using GhostEngine.DesktopGL.GameEngine.Settings;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -16,29 +17,38 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
 {
     internal class Player
     {
-        public static Vector2 Position;
-        public static Vector2 Velocity;
+        private int speed = 5;
+        private int jumpUp = 15;
+        private float gravity = 0.5f;
+        private float maxFall = 10;
+        public int Size = 32;
+
+        // state
+        public Vector2 Position;
+        public Vector2 Velocity;
         private Vector2 _spawn;
+        private bool IsOnGround;
 
-        private const int speed = 5;
-
-        private const int jumpUp = 15;
-        private static bool IsOnGround=true;
-
-        private const float gravity = 0.5f;
-        private const float maxFall = 10;
-
-        public const int Size = 24;
-
-        public int Hp { get; set; } = 3;
-        public const int MaxHp = 3;
-        public bool IsDead = false;
+        // health
+        public int Hp { get; set; }
+        public int MaxHp { get; set; }
+        public bool IsDead { get; set; }
         private float _invincible;
 
+        //Animation 
+        private bool _facingLeft;
+
         public Rectangle Bounds => new Rectangle((int)Position.X, (int)Position.Y, Size, Size);
-        public Player(Vector2 start) { 
-            Position = start;
+        public Player(Vector2 start, PlayerSetting settings)
+        {
             _spawn = start;
+            MaxHp = settings.MaxHp;
+            Hp = MaxHp;
+            speed = settings.Speed;
+            jumpUp = settings.JumpUp;
+            gravity = settings.Gravity;
+            maxFall = settings.MaxFall;
+            Respawn();
         }
 
         public void Update(Level level,int levelHeight)
@@ -52,9 +62,11 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             }
             if (InputState.IsDown(Keys.D)) { 
                 Velocity.X = speed;
+                _facingLeft = false;
             }
             if (InputState.IsDown(Keys.A)) { 
                 Velocity.X = -speed;
+                _facingLeft = true;
             }
             Velocity.Y = Math.Min(Velocity.Y + gravity, maxFall);
 
@@ -76,8 +88,9 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
                 } 
                 Velocity.X = 0;
             }
-            
-            IsOnGround = false;
+
+            var feet = new Rectangle(Bounds.X, Bounds.Y + 1, Size, Size);
+            IsOnGround = Velocity.Y >= 0 && TileCollider.Hits(level, feet);
             Position.Y += Velocity.Y;
             if (TileCollider.Hits(level, Bounds))
             {
@@ -106,9 +119,20 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
 
         }
 
-        public void Draw(SpriteBatch sb, Texture2D pixel)
+        public void Draw(SpriteBatch sb, Texture2D pixel, Assets assets, float time)
         {
-            sb.Draw(pixel, new Rectangle((int)Position.X, (int)Position.Y, Size, Size), Color.Red);
+            Sprite frame;
+            if (!IsOnGround)
+            {
+                frame = assets.Player[1];
+            }else if (Velocity.X != 0) { 
+                frame = assets.Player[(int)(time * 8) % assets.Player.Length];
+            }else{
+                frame = assets.Player[0];
+            }
+            var flip = _facingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            frame.Draw(sb, Bounds, Color.White, flip);   
+
         }
 
         public void TakeDamage(int amount)

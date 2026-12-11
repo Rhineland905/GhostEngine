@@ -27,7 +27,11 @@ namespace GhostEngine.DesktopGL.GameEngine.Input
             }
 
         }
-        
+        public static void Update()
+        {
+            _previous = _current;
+            _current = Keyboard.GetState();
+        }
 
 
         public static bool JustPressed(Keys key)
