@@ -1,4 +1,5 @@
-﻿using GhostEngine.DesktopGL.GameEngine.Canvas;
+﻿
+using GhostEngine.DesktopGL.GameEngine.Canvas;
 using GhostEngine.DesktopGL.GameEngine.Input;
 using GhostEngine.DesktopGL.GameEngine.Model;
 using GhostEngine.DesktopGL.GameEngine.Physics;
@@ -37,6 +38,8 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
 
         //Animation 
         private bool _facingLeft;
+        private float _knockTime;
+        private int _knockDir;
 
         public Rectangle Bounds => new Rectangle((int)Position.X, (int)Position.Y, Size, Size);
         public Player(Vector2 start, PlayerSetting settings)
@@ -56,20 +59,26 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             if (_invincible > 0) _invincible -= 1f / 60;
 
             Velocity.X = 0;
-            if (InputState.JustPressed(Keys.W) && IsOnGround)
+            if (_knockTime > 0)
             {
-                Velocity.Y = -jumpUp;
+                _knockTime -= 1f / 60;
+                Velocity.X = _knockDir * 6;
             }
-            if (InputState.IsDown(Keys.D)) { 
-                Velocity.X = speed;
-                _facingLeft = false;
-            }
-            if (InputState.IsDown(Keys.A)) { 
-                Velocity.X = -speed;
-                _facingLeft = true;
+            else { 
+                if (InputState.JustPressed(Keys.W) && IsOnGround)
+                {
+                    Velocity.Y = -jumpUp;
+                }
+                if (InputState.IsDown(Keys.D)) { 
+                    Velocity.X = speed;
+                    _facingLeft = false;
+                }
+                if (InputState.IsDown(Keys.A)) { 
+                    Velocity.X = -speed;
+                    _facingLeft = true;
+                }
             }
             Velocity.Y = Math.Min(Velocity.Y + gravity, maxFall);
-
             Position.X += Velocity.X;
             if (TileCollider.Hits(level, Bounds))
             {
@@ -88,10 +97,11 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
                 } 
                 Velocity.X = 0;
             }
-
+            int oldBottom = Bounds.Bottom;
+            Position.Y += Velocity.Y;
             var feet = new Rectangle(Bounds.X, Bounds.Y + 1, Size, Size);
             IsOnGround = Velocity.Y >= 0 && TileCollider.Hits(level, feet);
-            Position.Y += Velocity.Y;
+            
             if (TileCollider.Hits(level, Bounds))
             {
                 int dir = 0;
@@ -109,15 +119,35 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
                 if (Velocity.Y > 0) IsOnGround = true;
                 Velocity.Y = 0;
             }
-            
+
+            // one-way platform (tile 2): solid only when falling onto it from above
+            int platformTop = TileCollider.ToCell(Bounds.Bottom) * LevelRenderer.CellSize;
+            var underFeet = new Rectangle(Bounds.X, Bounds.Bottom, Size, 1);
+            if (Velocity.Y >= 0 && oldBottom <= platformTop && TileCollider.Touches(level, underFeet, 2))
+            {
+                Position.Y = platformTop - Size;
+                Velocity.Y = 0;
+                IsOnGround = true;
+            }
+
+            //damage
             if(Position.Y == levelHeight-Size)
             {
                 Respawn();
                 TakeDamage(1);
             }
 
+            if (TileCollider.Touches(level, Bounds, 3)) {
+                TakeDamage(1);
+                Velocity.Y = -8;
+                _knockDir = _facingLeft ? 1 : -1;
+                _knockTime = 0.2f;
+            }
+            
 
         }
+
+       
 
         public void Draw(SpriteBatch sb, Texture2D pixel, Assets assets, float time)
         {
@@ -152,5 +182,6 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             IsOnGround = false;
         }
 
+        
     }
 }

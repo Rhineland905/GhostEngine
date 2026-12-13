@@ -32,10 +32,10 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
 
                             break;
                         case 2:
-                             //Platform
+                            assets.Platform[0].Draw(spriteBatch, cell, Color.White);
                             break;
                         case 3:
-                             // Spikes
+                             assets.Spikes.Draw(spriteBatch, cell, Color.White);
                             break;
                         default:
                             spriteBatch.Draw(pixel, cell, tile.PreviewColor);

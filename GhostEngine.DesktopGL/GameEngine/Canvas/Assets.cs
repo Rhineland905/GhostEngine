@@ -10,11 +10,12 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
 {
     internal class Assets
     {
-        public Sprite Platform, Spikes, FloorAllNull;
+        public Sprite Spikes, FloorAllNull;
         public Sprite[,] Floor = new Sprite[4,4];
         public Sprite[] Heart = new Sprite[2];
         public Sprite[] Coin = new Sprite[2];
         public Sprite[] Player = new Sprite[2];
+        public Sprite[] Platform = new Sprite[2];
 
         private static Texture2D Load(GraphicsDevice gd, string path)
         {
@@ -26,25 +27,25 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
             Heart[1] = new Sprite(Load(gd, "Objects/HeartEmpty.png"), null);
 
             //Floor
-            Floor[0,0] = new Sprite(Load(gd, "Tiles/Floor_00.png"), null);
-            Floor[1,0] = new Sprite(Load(gd, "Tiles/Floor_01.png"), null);
-            Floor[2,0] = new Sprite(Load(gd, "Tiles/Floor_02.png"), null);
-            Floor[3,0] = new Sprite(Load(gd, "Tiles/Floor_300.png"), null);
+            Floor[0,0] = new Sprite(Load(gd, "Tiles/Floor/Floor_00.png"), null);
+            Floor[1,0] = new Sprite(Load(gd, "Tiles/Floor/Floor_01.png"), null);
+            Floor[2,0] = new Sprite(Load(gd, "Tiles/Floor/Floor_02.png"), null);
+            Floor[3,0] = new Sprite(Load(gd, "Tiles/Floor/Floor_300.png"), null);
 
-            Floor[0, 1] = new Sprite(Load(gd, "Tiles/Floor_10.png"), null);
-            Floor[1, 1] = new Sprite(Load(gd, "Tiles/Floor_11.png"), null);
-            Floor[2, 1] = new Sprite(Load(gd, "Tiles/Floor_12.png"), null);
-            Floor[3, 1] = new Sprite(Load(gd, "Tiles/Floor_311.png"), null);
+            Floor[0, 1] = new Sprite(Load(gd, "Tiles/Floor/Floor_10.png"), null);
+            Floor[1, 1] = new Sprite(Load(gd, "Tiles/Floor/Floor_11.png"), null);
+            Floor[2, 1] = new Sprite(Load(gd, "Tiles/Floor/Floor_12.png"), null);
+            Floor[3, 1] = new Sprite(Load(gd, "Tiles/Floor/Floor_311.png"), null);
 
-            Floor[0, 2] = new Sprite(Load(gd, "Tiles/Floor_20.png"), null);
-            Floor[1, 2] = new Sprite(Load(gd, "Tiles/Floor_21.png"), null);
-            Floor[2, 2] = new Sprite(Load(gd, "Tiles/Floor_22.png"), null);
-            Floor[3, 2] = new Sprite(Load(gd, "Tiles/Floor_322.png"), null);
+            Floor[0, 2] = new Sprite(Load(gd, "Tiles/Floor/Floor_20.png"), null);
+            Floor[1, 2] = new Sprite(Load(gd, "Tiles/Floor/Floor_21.png"), null);
+            Floor[2, 2] = new Sprite(Load(gd, "Tiles/Floor/Floor_22.png"), null);
+            Floor[3, 2] = new Sprite(Load(gd, "Tiles/Floor/Floor_322.png"), null);
 
-            Floor[0, 3] = new Sprite(Load(gd, "Tiles/Floor_30.png"), null);
-            Floor[1, 3] = new Sprite(Load(gd, "Tiles/Floor_31.png"), null);
-            Floor[2, 3] = new Sprite(Load(gd, "Tiles/Floor_32.png"), null);
-            Floor[3, 3] = new Sprite(Load(gd, "Tiles/Floor_330.png"), null);
+            Floor[0, 3] = new Sprite(Load(gd, "Tiles/Floor/Floor_30.png"), null);
+            Floor[1, 3] = new Sprite(Load(gd, "Tiles/Floor/Floor_31.png"), null);
+            Floor[2, 3] = new Sprite(Load(gd, "Tiles/Floor/Floor_32.png"), null);
+            Floor[3, 3] = new Sprite(Load(gd, "Tiles/Floor/Floor_330.png"), null);
 
             //Coin 
             Coin[0] = new Sprite(Load(gd, "Objects/Coin1.png"), null);
@@ -53,6 +54,12 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
             //Player 
             Player[0] = new Sprite(Load(gd, "Objects/Player/1.png"),null);
             Player[1] = new Sprite(Load(gd, "Objects/Player/2.png"),null);
+
+            Spikes = new Sprite(Load(gd, "Tiles/Spike.png"),null);
+
+            //Platform
+            Platform[0] = new Sprite(Load(gd, "Tiles/Platforms/Platform1.png"), null);
+            Platform[1] = new Sprite(Load(gd, "Tiles/Platforms/Platform2.png"), null);
 
         }
 

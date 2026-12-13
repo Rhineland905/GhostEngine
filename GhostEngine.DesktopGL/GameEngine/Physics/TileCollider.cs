@@ -25,5 +25,17 @@ namespace GhostEngine.DesktopGL.GameEngine.Physics
                     if (IsSolid(level, x, y)) return true;
             return false;
         }
+
+        public static bool Touches(Level level, Rectangle r, int id)
+        {
+            for (int y = ToCell(r.Top); y <= ToCell(r.Bottom - 1); y++) { 
+                for (int x = ToCell(r.Left); x <= ToCell(r.Right - 1); x++)
+                {
+                    if(level.GetTile(x,y)?.Id == id) return true;
+                }
+            }
+            return false;
+        }
+       
     }
 }
