@@ -4,6 +4,7 @@ using GhostEngine.DesktopGL.GameEngine.Input;
 using GhostEngine.DesktopGL.GameEngine.Model;
 using GhostEngine.DesktopGL.GameEngine.SaveLoadData;
 using GhostEngine.DesktopGL.GameEngine.Settings;
+using GhostEngine.DesktopGL.GameEngine.Triggers;
 using GhostEngine.DesktopGL.GameEngine.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -11,6 +12,7 @@ using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using static System.Net.Mime.MediaTypeNames;
 
 
 
@@ -37,6 +39,7 @@ namespace GhostEngine.DesktopGL.GameEngine
         private int _score;
         private Hud _hud = new Hud();
         private Assets _assets = new Assets();
+        private Exit _exit;
 
         private DeathScreen _deathScreen = new DeathScreen();
 
@@ -94,7 +97,6 @@ namespace GhostEngine.DesktopGL.GameEngine
             base.Initialize();
             _level = LoadLevel.Load(_levelPath);
             _player = new Player(Vector2.Zero, _playerSettings);
-
             Restart();
         }
         protected override void LoadContent()
@@ -124,8 +126,15 @@ namespace GhostEngine.DesktopGL.GameEngine
             //Keyboard
             _player.Update(_level, _level.Height * LevelRenderer.CellSize);
             _camera.Follow(_player.Bounds, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height, _level.Width * LevelRenderer.CellSize, _level.Height * LevelRenderer.CellSize);
+
+            //Coins
             _score += _coins.RemoveAll(c => c.Bounds.Intersects(_player.Bounds));
-            
+
+            //Exit
+            if (_exit != null && _exit.Bounds.Intersects(_player.Bounds)) {
+                GoToNextLevel(_exit.NextLevel);
+            }
+
             base.Update(gameTime);
         }
 
@@ -135,15 +144,15 @@ namespace GhostEngine.DesktopGL.GameEngine
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _camera.Transform);
+            _exit?.Draw(_spriteBatch, _assets.Exit);
             LevelRenderer.Draw(_spriteBatch, _assets, _pixel, _level);
             _player.Draw(_spriteBatch, _pixel,_assets,t);
             foreach (var item in _coins)
             {
                 item.Draw(_spriteBatch, _assets.Coin, t);
             }
-
-          
             _spriteBatch.End();
+
             _spriteBatch.Begin();
             _hud.Draw(_spriteBatch, _pixel, _score);
             _hud.DrawHeart(_spriteBatch,_player.Hp, _player.MaxHp, GraphicsDevice.Viewport.Width,_assets.Heart);
@@ -161,6 +170,8 @@ namespace GhostEngine.DesktopGL.GameEngine
         
         private void Restart()
         {
+            _coins.Clear();
+            _exit = null;
             int s = LevelRenderer.CellSize;
             foreach (var item in _level.Objects)
             {
@@ -173,8 +184,25 @@ namespace GhostEngine.DesktopGL.GameEngine
                 {
                     _coins.Add(new Coin(pos));
                 }
+                else if (item.Definition.Id == 5)
+                {
+                    item.Properties.TryGetValue("NextLevel", out string next);
+                    _exit = new Exit(pos, next);
+                }
             }
+        }
 
+        private void GoToNextLevel(string fileName)
+        {
+            if (string.IsNullOrEmpty(fileName)) return;
+
+            string path = Path.Combine(Path.GetDirectoryName(_levelPath), fileName);
+            Level next = LoadLevel.Load(path);
+            if (next == null) return;
+
+            _level = next;
+            _levelPath = path;
+            Restart();
         }
     }
 }

@@ -7,12 +7,10 @@ using System.Text.Json;
 
 namespace GhostEngine.DesktopGL.Editor.SaveLoadData
 {
-    // Level <-> .json file
     internal static class SaveLevel
     {
         private static readonly JsonSerializerOptions Options = new JsonSerializerOptions { WriteIndented = true };
 
-        // true if the file was written
         public static bool Save(Level level, string path)
         {
             if (level == null || string.IsNullOrEmpty(path))
@@ -38,7 +36,8 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
                 {
                     Id = gameObject.Definition.Id,
                     X = gameObject.Cell.X,
-                    Y = gameObject.Cell.Y
+                    Y = gameObject.Cell.Y,
+                    Properties = gameObject.Properties.Count > 0 ? gameObject.Properties : null
                 });
             }
             try
@@ -52,7 +51,6 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
             }
         }
 
-        // Builds a new level from the file; null if the file can't be read or isn't a level
         public static Level Load(string path)
         {
             LevelData data;
@@ -82,7 +80,6 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
                         int index = y * data.Width + x;
                         if (index < data.Tiles.Length)
                         {
-                            // Unknown or 0 Id -> null -> empty cell
                             level.SetTile(x, y, TileCatalog.GetById(data.Tiles[index]));
                         }
                     }
@@ -93,8 +90,11 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
             {
                 foreach (ObjectData objectData in data.Objects)
                 {
-                    // PlaceObject ignores a null type (unknown Id) and cells outside the level
-                    level.PlaceObject(objectData.X, objectData.Y, ObjectCatalog.GetById(objectData.Id));
+                    GameObject gameObject = level.PlaceObject(objectData.X, objectData.Y, ObjectCatalog.GetById(objectData.Id));
+                    if (gameObject != null && objectData.Properties != null)
+                    {
+                        gameObject.Properties = objectData.Properties;
+                    }
                 }
             }
 

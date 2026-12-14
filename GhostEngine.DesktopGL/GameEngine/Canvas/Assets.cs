@@ -16,6 +16,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
         public Sprite[] Coin = new Sprite[2];
         public Sprite[] Player = new Sprite[2];
         public Sprite[] Platform = new Sprite[2];
+        public Sprite[] Exit = new Sprite[2];
 
         private static Texture2D Load(GraphicsDevice gd, string path)
         {
@@ -23,8 +24,8 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
         }
         public void Load(GraphicsDevice gd) {
             //Heart
-            Heart[0] = new Sprite(Load(gd, "Objects/HeartFull.png"),null);
-            Heart[1] = new Sprite(Load(gd, "Objects/HeartEmpty.png"), null);
+            Heart[0] = new Sprite(Load(gd, "Objects/Hearts/HeartFull.png"),null);
+            Heart[1] = new Sprite(Load(gd, "Objects/Hearts/HeartEmpty.png"), null);
 
             //Floor
             Floor[0,0] = new Sprite(Load(gd, "Tiles/Floor/Floor_00.png"), null);
@@ -48,8 +49,8 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
             Floor[3, 3] = new Sprite(Load(gd, "Tiles/Floor/Floor_330.png"), null);
 
             //Coin 
-            Coin[0] = new Sprite(Load(gd, "Objects/Coin1.png"), null);
-            Coin[1] = new Sprite(Load(gd, "Objects/Coin2.png"), null);
+            Coin[0] = new Sprite(Load(gd, "Objects/Coins/Coin1.png"), null);
+            Coin[1] = new Sprite(Load(gd, "Objects/Coins/Coin2.png"), null);
 
             //Player 
             Player[0] = new Sprite(Load(gd, "Objects/Player/1.png"),null);
@@ -61,6 +62,8 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
             Platform[0] = new Sprite(Load(gd, "Tiles/Platforms/Platform1.png"), null);
             Platform[1] = new Sprite(Load(gd, "Tiles/Platforms/Platform2.png"), null);
 
+            Exit[0] = new Sprite(Load(gd, "Objects/Exit/Exit1.png"), null);
+            Exit[1] = new Sprite(Load(gd, "Objects/Exit/Exit2.png"), null);
         }
 
     }

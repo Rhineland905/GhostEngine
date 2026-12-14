@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 
 namespace GhostEngine.DesktopGL.Editor.Model.Objects
@@ -7,6 +8,8 @@ namespace GhostEngine.DesktopGL.Editor.Model.Objects
         public GameObjectDefinition Definition { get; }
 
         public Point Cell { get; set; }
+
+        public Dictionary<string, string> Properties { get; set; } = new Dictionary<string, string>();
 
         public GameObject(GameObjectDefinition definition, Point cell)
         {

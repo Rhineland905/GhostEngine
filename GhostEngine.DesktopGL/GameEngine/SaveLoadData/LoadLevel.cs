@@ -39,7 +39,7 @@ namespace GhostEngine.DesktopGL.GameEngine.SaveLoadData
                         int index = y * data.Width + x;
                         if (index < data.Tiles.Length)
                         {
-                            // Unknown or 0 Id -> null -> empty cell
+                            
                             level.SetTile(x, y, TileCatalog.GetById(data.Tiles[index]));
                         }
                     }
@@ -50,8 +50,11 @@ namespace GhostEngine.DesktopGL.GameEngine.SaveLoadData
             {
                 foreach (ObjectData objectData in data.Objects)
                 {
-                    // PlaceObject ignores a null type (unknown Id) and cells outside the level
-                    level.PlaceObject(objectData.X, objectData.Y, ObjectCatalog.GetById(objectData.Id));
+                    GameObject gameObject = level.PlaceObject(objectData.X, objectData.Y, ObjectCatalog.GetById(objectData.Id));
+                    if (gameObject != null && objectData.Properties != null)
+                    {
+                        gameObject.Properties = objectData.Properties;
+                    }
                 }
             }
 

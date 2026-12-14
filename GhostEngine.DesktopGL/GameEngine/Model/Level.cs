@@ -59,15 +59,23 @@ namespace GhostEngine.DesktopGL.GameEngine.Model
 
         // One object per cell: replaces whatever stands there.
         // A unique type (player spawn) is moved instead of duplicated.
-        public void PlaceObject(int x, int y, GameObjectDefinition definition)
+        // Returns the object in the cell, or null if nothing was placed.
+        public GameObject PlaceObject(int x, int y, GameObjectDefinition definition)
         {
            
             IsDirty = true;
             if (!IsInside(x, y) || definition == null)
             {
-                return;
+                return null;
             }
-            
+
+            // Same type is already here: keep it, so its Properties are not lost
+            var existing = GetObjectAt(x, y);
+            if (existing != null && existing.Definition == definition)
+            {
+                return existing;
+            }
+
             RemoveObjectAt(x, y);
 
             if (definition.IsUnique)
@@ -75,7 +83,9 @@ namespace GhostEngine.DesktopGL.GameEngine.Model
                 _objects.RemoveAll(o => o.Definition == definition);
             }
 
-            _objects.Add(new GameObject(definition, new Point(x, y)));
+            var gameObject = new GameObject(definition, new Point(x, y));
+            _objects.Add(gameObject);
+            return gameObject;
         }
 
         // true if an object was removed

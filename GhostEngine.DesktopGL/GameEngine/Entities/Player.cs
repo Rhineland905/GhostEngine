@@ -120,7 +120,6 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
                 Velocity.Y = 0;
             }
 
-            // one-way platform (tile 2): solid only when falling onto it from above
             int platformTop = TileCollider.ToCell(Bounds.Bottom) * LevelRenderer.CellSize;
             var underFeet = new Rectangle(Bounds.X, Bounds.Bottom, Size, 1);
             if (Velocity.Y >= 0 && oldBottom <= platformTop && TileCollider.Touches(level, underFeet, 2))
@@ -144,6 +143,8 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
                 _knockTime = 0.2f;
             }
             
+            //Exit
+
 
         }
 

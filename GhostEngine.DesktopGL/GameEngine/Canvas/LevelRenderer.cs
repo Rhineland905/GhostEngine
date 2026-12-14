@@ -9,7 +9,6 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
 {
     internal static class LevelRenderer
     {
-        // one tile in pixels; must match the editor grid (Editor GridRenderer.CellSize = 32)
         public const int CellSize = 32;
 
         public static void Draw(SpriteBatch spriteBatch, Assets assets, Texture2D pixel, Level level)

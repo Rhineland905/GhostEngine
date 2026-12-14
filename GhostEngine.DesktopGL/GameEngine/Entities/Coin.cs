@@ -1,6 +1,6 @@
-﻿using FontStashSharp;
+﻿
 using GhostEngine.DesktopGL.GameEngine.Canvas;
-using GhostEngine.DesktopGL.GameEngine.Model;
+
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;

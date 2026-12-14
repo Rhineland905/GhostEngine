@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 
 namespace GhostEngine.DesktopGL.Editor.Model.Objects
@@ -9,5 +10,7 @@ namespace GhostEngine.DesktopGL.Editor.Model.Objects
         public string Category { get; set; } 
         public Color PreviewColor { get; set; }
         public bool IsUnique { get; set; }
+
+        public string[] PropertyNames { get; set; } = Array.Empty<string>();
     }
 }
