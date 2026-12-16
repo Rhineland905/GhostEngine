@@ -1,4 +1,5 @@
 ﻿using GhostEngine.DesktopGL.Editor.Config;
+using GhostEngine.DesktopGL.Editor.EditableSettings;
 using GhostEngine.DesktopGL.Editor.Model;
 using GhostEngine.DesktopGL.Editor.SaveLoadData;
 using GhostEngine.DesktopGL.Editor.Settings;
@@ -35,13 +36,16 @@ namespace GhostEngine.DesktopGL.Editor
                     FileMenu(Type);
                     break;
 
+                case "Death Screen":
+                    SettingsPanel.Show(1);
+                    break;
                 default:
                     MessageBox.ShowError(Localization.Get("ButtonsEvents.Non"));
                     break;
             }
         }
         
-        private static string LevelsFolder()
+        public static string LevelsFolder()
         {
             if (!string.IsNullOrEmpty(PathLastProject))
             {
@@ -100,7 +104,7 @@ namespace GhostEngine.DesktopGL.Editor
                                 return;
                             }
                             EditorState.CurrentLevel = loaded;
-                            PathLastSaveLevel = dialogOpen.FilePath; // Ctrl+S now saves to the opened file
+                            PathLastSaveLevel = dialogOpen.FilePath; 
                             BotomLine.SetName(dialogOpen.FilePath);
                         };
                         dialogOpen.ShowModal(DesktopInstance);
@@ -170,7 +174,6 @@ namespace GhostEngine.DesktopGL.Editor
                 case "New Level":
                     try
                     {
-                        // The current level is replaced only after both dialogs are confirmed
                         var dialogNewLevel = new FileDialog(FileDialogMode.SaveFile) { Filter = "*.json", Folder = LevelsFolder(), AutoAddFilterExtension = true };
                         dialogNewLevel.Closed += (s, a) =>
                         {

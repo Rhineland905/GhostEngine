@@ -1,5 +1,6 @@
 ﻿using GhostEngine.DesktopGL.Editor.Canvas;
 using GhostEngine.DesktopGL.Editor.Config;
+using GhostEngine.DesktopGL.Editor.EditableSettings;
 using GhostEngine.DesktopGL.Editor.Model;
 using GhostEngine.DesktopGL.Editor.SaveLoadData;
 using GhostEngine.DesktopGL.Editor.Settings;
@@ -41,6 +42,7 @@ namespace GhostEngine.DesktopGL.Editor
         private const int MinWindowHeight = 500;
         private readonly RasterizerState _scissorState = new RasterizerState { ScissorTestEnable = true };
 
+        
         public LevelEditor()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -121,21 +123,21 @@ namespace GhostEngine.DesktopGL.Editor
             ButtonsEvents.PathLastSaveLevel = currentSettings.PathLastLevel;
             
 
-            // Last level may be missing or unreadable: start with an empty one instead of crashing
             var lastLevel = string.IsNullOrEmpty(ButtonsEvents.PathLastSaveLevel) ? null : SaveLevel.Load(ButtonsEvents.PathLastSaveLevel);
             if (lastLevel == null)
             {
-                ButtonsEvents.PathLastSaveLevel = null; // so Save asks for a file instead of writing to a bad path
+                ButtonsEvents.PathLastSaveLevel = null; 
                 lastLevel = new Level(EditorState.DefaultLevelWidth, EditorState.DefaultLevelHeight);
             }
-            lastLevel.IsDirty = false; // loading is not a change
+            lastLevel.IsDirty = false; 
             EditorState.CurrentLevel = lastLevel;
 
             //CreateGUI
             _mainPanel = UIManager.CreateMainUI() as Panel;
             ButtonsEvents.DesktopInstance = _desktop;
             ButtonsEventsSettings.DesktopInstance = _desktop;
-            
+
+           
 
             _desktop.Root = _mainPanel;
         }

@@ -22,6 +22,7 @@ namespace GhostEngine.DesktopGL.Editor.Config
 
         }
 
+
         public static void SaveData()
         {
             string lang;

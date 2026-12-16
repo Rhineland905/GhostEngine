@@ -1,7 +1,9 @@
-﻿using GhostEngine.DesktopGL.GameEngine.Canvas;
+﻿
+using GhostEngine.DesktopGL.GameEngine.Canvas;
 using GhostEngine.DesktopGL.GameEngine.Entities;
 using GhostEngine.DesktopGL.GameEngine.Input;
 using GhostEngine.DesktopGL.GameEngine.Model;
+using GhostEngine.DesktopGL.GameEngine.Model.Objects;
 using GhostEngine.DesktopGL.GameEngine.SaveLoadData;
 using GhostEngine.DesktopGL.GameEngine.Settings;
 using GhostEngine.DesktopGL.GameEngine.Triggers;
@@ -178,6 +180,15 @@ namespace GhostEngine.DesktopGL.GameEngine
                 var pos = new Vector2(item.Cell.X * s, item.Cell.Y * s);
                 if (item.Definition.Id == 1)
                 {
+                    //int
+                    _playerSettings.MaxHp = GetPrInt(item, "MaxHP",3);
+                    _playerSettings.Speed = GetPrInt(item, "speed", 5);
+                    _playerSettings.JumpUp = GetPrInt(item, "jumpUp", 15);
+
+                    //float
+                    _playerSettings.Gravity = GetPrFloat(item, "gravity", 0.5f);
+                    _playerSettings.MaxFall = GetPrFloat(item, "maxFall", 10);
+
                     _player = new Player(pos, _playerSettings);
                 }
                 else if (item.Definition.Id == 4)
@@ -190,6 +201,23 @@ namespace GhostEngine.DesktopGL.GameEngine
                     _exit = new Exit(pos, next);
                 }
             }
+        }
+
+        private int GetPrInt(GameObject item,string key, int defaultValue)
+        {
+            if (item.Properties.TryGetValue(key, out var v) && int.TryParse(v, out int n))
+            {
+                return n;
+            }
+            return defaultValue;
+        }
+        private float GetPrFloat(GameObject item, string key, float defaultValue)
+        {
+            if (item.Properties.TryGetValue(key, out var v) && float.TryParse(v, out float n))
+            {
+                return n;
+            }
+            return defaultValue;
         }
 
         private void GoToNextLevel(string fileName)

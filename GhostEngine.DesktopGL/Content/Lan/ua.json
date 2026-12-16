@@ -21,6 +21,7 @@
   "MenuBar.Save": "Зберегти",
   "MenuBar.Settings": "Налаштування",
   "MenuBar.Exit": "Вихід",
+  "MenuBar.DeathScreen": "Налаштування екрана смерті",
 
   "Objects.Player": "Гравець",
   "Objects.Enemies": "Вороги",
@@ -53,5 +54,18 @@
 
   "CreateNew.ThisFolderAlreadyExists": "Ця папка вже існує",
 
-  "MenuBar.Play": "Запустити"
+  "MenuBar.Play": "Запустити",
+
+  "Propertis.Exit.NextLevel": "Наступний рівень",
+  "Propertis.Player.MaxHP": "Макс. сердець",
+  "Propertis.Player.speed": "Швидкість",
+  "Propertis.Player.jump": "Стрибок",
+  "Propertis.Player.gravity": "Гравітація",
+  "Propertis.Player.maxFall": "Макс. падіння",
+  "Propertis.DeathScreen.Title": "Заголовок",
+  "Propertis.DeathScreen.Description": "Опис",
+  "Propertis.DeathScreen.Red": "Червоний",
+  "Propertis.DeathScreen.Green": "Зелений",
+  "Propertis.DeathScreen.Blue": "Синій",
+  "Propertis.DeathScreen.ShowScore": "Показувати рахунок"
 }

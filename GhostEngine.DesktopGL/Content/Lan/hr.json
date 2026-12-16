@@ -21,6 +21,7 @@
   "MenuBar.Save": "Spremi",
   "MenuBar.Settings": "Postavke",
   "MenuBar.Exit": "Izlaz",
+  "MenuBar.DeathScreen": "Postavke zaslona smrti",
 
   "Objects.Player": "Igrač",
   "Objects.Enemies": "Neprijatelji",
@@ -53,5 +54,18 @@
 
   "CreateNew.ThisFolderAlreadyExists": "Ova mapa već postoji",
 
-  "MenuBar.Play": "Pokreni"
+  "MenuBar.Play": "Pokreni",
+
+  "Propertis.Exit.NextLevel": "Sljedeća razina",
+  "Propertis.Player.MaxHP": "Maks. srca",
+  "Propertis.Player.speed": "Brzina",
+  "Propertis.Player.jump": "Skok",
+  "Propertis.Player.gravity": "Gravitacija",
+  "Propertis.Player.maxFall": "Maks. brzina pada",
+  "Propertis.DeathScreen.Title": "Naslov",
+  "Propertis.DeathScreen.Description": "Opis",
+  "Propertis.DeathScreen.Red": "Crvena",
+  "Propertis.DeathScreen.Green": "Zelena",
+  "Propertis.DeathScreen.Blue": "Plava",
+  "Propertis.DeathScreen.ShowScore": "Prikaži rezultat"
 }

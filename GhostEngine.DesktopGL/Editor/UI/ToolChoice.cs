@@ -33,7 +33,7 @@ namespace GhostEngine.DesktopGL.Editor.UI
 
             };
 
-            _buttons.Clear(); // the UI is rebuilt on theme change; forget the old buttons
+            _buttons.Clear(); 
             toolChoice.Widgets.Add(CreateToolButton("select", EditorTool.Select));
             toolChoice.Widgets.Add(CreateToolButton("paint", EditorTool.Paint));
             toolChoice.Widgets.Add(CreateToolButton("erase", EditorTool.Erase));
@@ -42,7 +42,7 @@ namespace GhostEngine.DesktopGL.Editor.UI
             return toolChoice;
         }
 
-        private static TextureRegion LoadIcon(string name)
+        public static TextureRegion LoadIcon(string name)
         {
             string theme;
             if (ButtonsEventsSettings.DarkMode)
@@ -52,7 +52,7 @@ namespace GhostEngine.DesktopGL.Editor.UI
                 theme = "White";
             }
 
-            // Theme is part of the key, otherwise a theme switch would return the old icon
+            
             string key = theme + "/" + name;
             if (_icons.TryGetValue(key, out var cached)) return cached;
 

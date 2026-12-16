@@ -12,6 +12,8 @@ namespace GhostEngine.DesktopGL.Editor.UI
 {
     internal class MessageBox
     {
+        private const int MinSize = 8;
+        private const int MaxSize = 1024;
         public static void ShowError(string message)
         {
             var desktop = ButtonsEvents.DesktopInstance;
@@ -32,7 +34,7 @@ namespace GhostEngine.DesktopGL.Editor.UI
             grid.RowsProportions.Add(new Proportion(ProportionType.Auto));
             grid.RowsProportions.Add(new Proportion(ProportionType.Auto));
 
-            var window = new Dialog // Dialog = Window + OK/Cancel buttons
+            var window = new Dialog 
             {
                 Title = Localization.Get("MessageBox.CreateNewLevel"),
                 Width = 440,
@@ -44,7 +46,7 @@ namespace GhostEngine.DesktopGL.Editor.UI
             Grid.SetColumn(widthLabel, 0);
             grid.Widgets.Add(widthLabel);
 
-            var widthSpin = new SpinButton { Integer = true, Minimum = 8, Maximum = 512, Value = EditorState.DefaultLevelWidth };
+            var widthSpin = new SpinButton { Integer = true, Minimum = MinSize, Maximum = MaxSize, Value = EditorState.DefaultLevelWidth };
             Grid.SetRow(widthSpin, 0);
             Grid.SetColumn(widthSpin, 1);
             grid.Widgets.Add(widthSpin);
@@ -54,7 +56,7 @@ namespace GhostEngine.DesktopGL.Editor.UI
             Grid.SetColumn(heightLabel, 0);
             grid.Widgets.Add(heightLabel);
 
-            var heightSpin = new SpinButton { Integer = true, Minimum = 8, Maximum = 512, Value = EditorState.DefaultLevelHeight };
+            var heightSpin = new SpinButton { Integer = true, Minimum = MinSize, Maximum = MaxSize, Value = EditorState.DefaultLevelHeight };
             Grid.SetRow(heightSpin, 1);
             Grid.SetColumn(heightSpin, 1);
             grid.Widgets.Add(heightSpin);
@@ -63,10 +65,10 @@ namespace GhostEngine.DesktopGL.Editor.UI
 
             window.Closed += (s, a) =>
             {
-                if (!window.Result) return; 
+                if (!window.Result) return;
 
-                int width = (int)(widthSpin.Value ?? EditorState.DefaultLevelWidth);
-                int height = (int)(heightSpin.Value ?? EditorState.DefaultLevelHeight);
+                int width = Math.Clamp((int)(widthSpin.Value ?? EditorState.DefaultLevelWidth), MinSize, MaxSize);
+                int height = Math.Clamp((int)(heightSpin.Value ?? EditorState.DefaultLevelHeight), MinSize, MaxSize);
                 onCreate(width, height);
             };
 

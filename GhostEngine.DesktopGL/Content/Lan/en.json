@@ -21,6 +21,7 @@
   "MenuBar.Save": "Save",
   "MenuBar.Settings": "Settings",
   "MenuBar.Exit": "Exit",
+  "MenuBar.DeathScreen": "Death screen settings",
 
   "Objects.Player": "Player",
   "Objects.Enemies": "Enemies",
@@ -53,6 +54,20 @@
 
   "CreateNew.ThisFolderAlreadyExists": "This folder already exists",
 
-  "MenuBar.Play": "Play"
-}
+  "MenuBar.Play": "Play",
+
+  "Propertis.Exit.NextLevel": "Next Level",
+  "Propertis.Player.MaxHP": "Max hearts",
+  "Propertis.Player.speed": "Speed",
+  "Propertis.Player.jump": "Jump",
+  "Propertis.Player.gravity": "Gravity",
+  "Propertis.Player.maxFall": "Max fall",
+  "Propertis.DeathScreen.Title": "Title",
+  "Propertis.DeathScreen.Description": "Description",
+  "Propertis.DeathScreen.Red": "Red",
+  "Propertis.DeathScreen.Green": "Green",
+  "Propertis.DeathScreen.Blue": "Blue",
+  "Propertis.DeathScreen.ShowScore": "Show score"
+
+} q
     

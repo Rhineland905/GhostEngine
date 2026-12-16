@@ -34,6 +34,10 @@ namespace GhostEngine.DesktopGL.Editor.UI
 
             menu.Items.Add(file);
 
+            var deathScreen = new MenuItem { Text = Localization.Get("MenuBar.DeathScreen") };
+            deathScreen.Selected += (s, e) => ButtonsEvents.HandleMenuEvent("Death Screen");
+            menu.Items.Add(deathScreen);
+
             var playButton = new Button
             {
                 Content = new Label { Text = Localization.Get("MenuBar.Play") },
@@ -54,7 +58,6 @@ namespace GhostEngine.DesktopGL.Editor.UI
 
             return bar;
         }
-        // command never changes (ButtonsEvents and Hotkeys switch on it); only the shown text is translated
         private static void AddItem(MenuItem parent, string command, string textKey, string shortcut)
         {
             var item = new MenuItem { Text = Localization.Get(textKey), ShortcutText = shortcut };

@@ -24,7 +24,6 @@ namespace GhostEngine.DesktopGL.Editor
             bool ctrl = _current.IsKeyDown(Keys.LeftControl) || _current.IsKeyDown(Keys.RightControl);
             if (ctrl && JustPressed(Keys.S))
             {
-                // Same path as File > Save: opens a dialog if needed, resets IsDirty, shows errors
                 ButtonsEvents.HandleMenuEvent("Save");
 
             }
