@@ -45,12 +45,27 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
                 var dialog = CreateFile(box, obj);
                 dialog.ShowModal(ButtonsEvents.DesktopInstance);
             };
+
+            obj.Properties.TryGetValue("lastLevel", out string lastLevel);
+            var lastLevelButton = new CheckButton
+            {
+                Content = new Label { Text = Localization.Get("Propertis.Exit.lastLevel") },
+                IsChecked = bool.TryParse(lastLevel, out bool b) && b
+            };
+            lastLevelButton.IsCheckedChanged += (s, e) =>
+            {
+                obj.Properties["lastLevel"] = Convert.ToString(lastLevelButton.IsChecked);
+                EditorState.CurrentLevel.IsDirty = true;
+            };
+
+
             panel.Widgets.Add(title);
             panel.Widgets.Add(box);
             panel.Widgets.Add(folderButton);
 
             var column = new VerticalStackPanel { Spacing = 4 };
             column.Widgets.Add(panel);
+            column.Widgets.Add(lastLevelButton);
 
 
             return column;

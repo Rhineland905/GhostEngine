@@ -18,10 +18,8 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
                 Spacing = 0
             };
             var gs = EditorState.GameSettings.DeathScreen;
-            var title = new Label { Text = Localization.Get("Propertis.DeathScreen") };
             var column = new VerticalStackPanel { Spacing = 4 };
 
-            column.Widgets.Add(title);
             column.Widgets.Add(CreateTextbox(gs.Title, Localization.Get("Propertis.DeathScreen.Title"), "", t => gs.Title = t));
             column.Widgets.Add(CreateTextbox(gs.Description, Localization.Get("Propertis.DeathScreen.Description"), "", t => gs.Description = t));
             column.Widgets.Add(CreateTextbox(gs.Red.ToString(), Localization.Get("Propertis.DeathScreen.Red"), "255", t =>{ if(int.TryParse(t,out int v)) gs.Red = v;}));

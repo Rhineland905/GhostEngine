@@ -22,6 +22,7 @@
   "MenuBar.Settings": "Postavke",
   "MenuBar.Exit": "Izlaz",
   "MenuBar.DeathScreen": "Postavke zaslona smrti",
+  "MenuBar.WinScreen": "Postavke zaslona pobjede",
 
   "Objects.Player": "Igrač",
   "Objects.Enemies": "Neprijatelji",
@@ -57,15 +58,27 @@
   "MenuBar.Play": "Pokreni",
 
   "Propertis.Exit.NextLevel": "Sljedeća razina",
+  "Propertis.Exit.lastLevel": "Završi igru",
+
   "Propertis.Player.MaxHP": "Maks. srca",
   "Propertis.Player.speed": "Brzina",
   "Propertis.Player.jump": "Skok",
   "Propertis.Player.gravity": "Gravitacija",
   "Propertis.Player.maxFall": "Maks. brzina pada",
+
+  "Propertis.DeathScreen": "Postavke zaslona smrti",
   "Propertis.DeathScreen.Title": "Naslov",
   "Propertis.DeathScreen.Description": "Opis",
   "Propertis.DeathScreen.Red": "Crvena",
   "Propertis.DeathScreen.Green": "Zelena",
   "Propertis.DeathScreen.Blue": "Plava",
-  "Propertis.DeathScreen.ShowScore": "Prikaži rezultat"
+  "Propertis.DeathScreen.ShowScore": "Prikaži rezultat",
+
+  "Propertis.WinScreen": "Postavke zaslona pobjede",
+  "Propertis.WinScreen.Title": "Naslov",
+  "Propertis.WinScreen.Description": "Opis",
+  "Propertis.WinScreen.Red": "Crvena",
+  "Propertis.WinScreen.Green": "Zelena",
+  "Propertis.WinScreen.Blue": "Plava",
+  "Propertis.WinScreen.ShowScore": "Prikaži rezultat"
 }

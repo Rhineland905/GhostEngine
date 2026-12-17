@@ -2,6 +2,7 @@
 using GhostEngine.DesktopGL.Editor.SaveLoadData;
 using GhostEngine.DesktopGL.Editor.Settings;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 using Myra.Graphics2D;
 using Myra.Graphics2D.Brushes;
 using Myra.Graphics2D.UI;
@@ -95,18 +96,19 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
             _panel.Widgets.Add(content);
 
         }
-        public static void Show(int type)
+        public static void Show(int type,string title)
         {
             if (_panel == null) return;
             _panel.Widgets.Clear();
 
-            if (type == 1) EditorState.GameSettings = GameSettings.Load();
+            EditorState.GameSettings = GameSettings.Load();
 
             var header = new Panel
             {
                 Background = null,
 
             };
+
             var exit = new Button
             {
                 Width = 24,
@@ -125,19 +127,28 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
             exit.Click += (s, e) =>
             {
                 _panel.Visible = false;
-                if (type == 1)
-                {
-                    EditorState.GameSettings.Save();
-                }
+                EditorState.GameSettings.Save();
             };
 
             
             Widget content;
-            content = DeathScreen.Create();
+            if (type == 1)
+            {
+                content = DeathScreen.Create();
+            }
+            else if (type == 2) {
+                content = WinScreen.Create();
+            }
+            else
+            {
+                content = null;
+            }
+            
 
             _panel.Visible = content != null;
             if (content == null) return;
 
+            header.Widgets.Add(new Label { Text = Localization.Get($"Propertis.{title}"), VerticalAlignment = VerticalAlignment.Center });
             header.Widgets.Add(exit);
             _panel.Widgets.Add(header);
             _panel.Widgets.Add(new HorizontalSeparator());

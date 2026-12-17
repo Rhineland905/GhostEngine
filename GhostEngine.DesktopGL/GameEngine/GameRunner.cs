@@ -44,11 +44,12 @@ namespace GhostEngine.DesktopGL.GameEngine
         private Exit _exit;
 
         private DeathScreen _deathScreen = new DeathScreen();
+        private WinScreen _winScreen = new WinScreen();
 
         //SetingsClass
         private DeathScreenSettings _deathSettings = new DeathScreenSettings();
         private PlayerSetting _playerSettings = new PlayerSetting();
-
+        private WinScreenSettings _winScreenSettings = new WinScreenSettings();
 
         private Camera _camera = new Camera();
         public GameRunner(string levelPath)
@@ -100,6 +101,8 @@ namespace GhostEngine.DesktopGL.GameEngine
             _level = LoadLevel.Load(_levelPath);
             _player = new Player(Vector2.Zero, _playerSettings);
             Restart();
+            _deathSettings = GameSettings.Load(_levelPath).DeathScreen;
+            _winScreenSettings = GameSettings.Load(_levelPath).WinScreen;
         }
         protected override void LoadContent()
         {
@@ -116,15 +119,25 @@ namespace GhostEngine.DesktopGL.GameEngine
             InputState.Update();
             if (_player.IsDead)
             {
-                if (InputState.JustPressed(Keys.Enter)) {
+                if (InputState.JustPressed(Keys.Enter))
+                {
                     _player.IsDead = !_player.IsDead;
                     _player.Respawn();
                     _player.Hp = _player.MaxHp;
                     _score = 0;
                     Restart();
                 }
-                return;            
+                return;
             }
+            else if (_player.IsWon) {
+                if (InputState.JustPressed(Keys.Enter))
+                {
+                    this.Exit();
+                    
+                }
+                return;
+            }
+
             //Keyboard
             _player.Update(_level, _level.Height * LevelRenderer.CellSize);
             _camera.Follow(_player.Bounds, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height, _level.Width * LevelRenderer.CellSize, _level.Height * LevelRenderer.CellSize);
@@ -133,8 +146,11 @@ namespace GhostEngine.DesktopGL.GameEngine
             _score += _coins.RemoveAll(c => c.Bounds.Intersects(_player.Bounds));
 
             //Exit
-            if (_exit != null && _exit.Bounds.Intersects(_player.Bounds)) {
+            if (_exit != null && _exit.Bounds.Intersects(_player.Bounds) && !_exit.LastLevel) {
                 GoToNextLevel(_exit.NextLevel);
+            }else if (_exit.Bounds.Intersects(_player.Bounds) && _exit.LastLevel)
+            {
+                _player.IsWon = true;
             }
 
             base.Update(gameTime);
@@ -163,7 +179,11 @@ namespace GhostEngine.DesktopGL.GameEngine
             {
                 _deathScreen.Draw(_spriteBatch, _pixel, _hud._font, _deathSettings, _score,
                                   GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
+            }else if (_player.IsWon) {
+                _winScreen.Draw(_spriteBatch, _pixel, _hud._font, _winScreenSettings, _score,
+                                  GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
             }
+
 
             _spriteBatch.End();
 
@@ -198,7 +218,8 @@ namespace GhostEngine.DesktopGL.GameEngine
                 else if (item.Definition.Id == 5)
                 {
                     item.Properties.TryGetValue("NextLevel", out string next);
-                    _exit = new Exit(pos, next);
+                    item.Properties.TryGetValue("lastLevel", out string lastLevel);
+                    _exit = new Exit(pos, next, Convert.ToBoolean(lastLevel));
                 }
             }
         }

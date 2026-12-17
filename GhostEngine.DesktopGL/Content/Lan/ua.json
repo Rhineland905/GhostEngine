@@ -22,6 +22,7 @@
   "MenuBar.Settings": "Налаштування",
   "MenuBar.Exit": "Вихід",
   "MenuBar.DeathScreen": "Налаштування екрана смерті",
+  "MenuBar.WinScreen": "Налаштування екрана перемоги",
 
   "Objects.Player": "Гравець",
   "Objects.Enemies": "Вороги",
@@ -57,15 +58,27 @@
   "MenuBar.Play": "Запустити",
 
   "Propertis.Exit.NextLevel": "Наступний рівень",
+  "Propertis.Exit.lastLevel": "Завершити гру",
+
   "Propertis.Player.MaxHP": "Макс. сердець",
   "Propertis.Player.speed": "Швидкість",
   "Propertis.Player.jump": "Стрибок",
   "Propertis.Player.gravity": "Гравітація",
   "Propertis.Player.maxFall": "Макс. падіння",
+
+  "Propertis.DeathScreen": "Налаштування екрана смерті",
   "Propertis.DeathScreen.Title": "Заголовок",
   "Propertis.DeathScreen.Description": "Опис",
   "Propertis.DeathScreen.Red": "Червоний",
   "Propertis.DeathScreen.Green": "Зелений",
   "Propertis.DeathScreen.Blue": "Синій",
-  "Propertis.DeathScreen.ShowScore": "Показувати рахунок"
+  "Propertis.DeathScreen.ShowScore": "Показувати рахунок",
+
+  "Propertis.WinScreen": "Налаштування екрана перемоги",
+  "Propertis.WinScreen.Title": "Заголовок",
+  "Propertis.WinScreen.Description": "Опис",
+  "Propertis.WinScreen.Red": "Червоний",
+  "Propertis.WinScreen.Green": "Зелений",
+  "Propertis.WinScreen.Blue": "Синій",
+  "Propertis.WinScreen.ShowScore": "Показувати рахунок"
 }

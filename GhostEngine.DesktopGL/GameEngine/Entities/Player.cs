@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -34,12 +35,15 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
         public int Hp { get; set; }
         public int MaxHp { get; set; }
         public bool IsDead { get; set; }
+        public bool IsWon { get; set; }
+
         private float _invincible;
 
         //Animation 
         private bool _facingLeft;
         private float _knockTime;
         private int _knockDir;
+
 
         public Rectangle Bounds => new Rectangle((int)Position.X, (int)Position.Y, Size, Size);
         public Player(Vector2 start, PlayerSetting settings)
@@ -51,6 +55,8 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             jumpUp = settings.JumpUp;
             gravity = settings.Gravity;
             maxFall = settings.MaxFall;
+            IsWon = false;
+            IsDead = false;
             Respawn();
         }
 

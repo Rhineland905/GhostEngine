@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace GhostEngine.DesktopGL.GameEngine.Settings
 {
+
     internal class DeathScreenSettings
     {
         public string Title { get; set; } = "Game Over";
@@ -14,6 +15,6 @@ namespace GhostEngine.DesktopGL.GameEngine.Settings
         public int Blue { get; set; } = 0;
         public int Green { get; set; } = 0;
         public bool ShowScore { get; set; } = true;
-
     }
+    
 }

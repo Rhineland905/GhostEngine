@@ -154,3 +154,5 @@ C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963
 C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963e-5a58238d4d45\scratchpad\build\Content\Sprites\Objects\Hearts\HeartFull.png
 C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Buttons\Black\folder.png
 C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Buttons\White\folder.png
+C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963e-5a58238d4d45\scratchpad\build\Content\Buttons\Black\folder.png
+C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963e-5a58238d4d45\scratchpad\build\Content\Buttons\White\folder.png

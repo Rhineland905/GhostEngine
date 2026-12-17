@@ -38,6 +38,10 @@ namespace GhostEngine.DesktopGL.Editor.UI
             deathScreen.Selected += (s, e) => ButtonsEvents.HandleMenuEvent("Death Screen");
             menu.Items.Add(deathScreen);
 
+            var winScreen = new MenuItem { Text = Localization.Get("MenuBar.WinScreen") };
+            winScreen.Selected += (s, e) => ButtonsEvents.HandleMenuEvent("Win Screen");
+            menu.Items.Add(winScreen);
+
             var playButton = new Button
             {
                 Content = new Label { Text = Localization.Get("MenuBar.Play") },

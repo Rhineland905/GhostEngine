@@ -13,10 +13,12 @@ namespace GhostEngine.DesktopGL.GameEngine.Triggers
         private Vector2 Position;
         public Rectangle Bounds => new Rectangle((int)Position.X, (int)Position.Y, Size, Size);
         public string NextLevel { get; set; }
-        public Exit(Vector2 position,string next)
+        public bool LastLevel { get; set; }
+        public Exit(Vector2 position,string next, bool lastLevel)
         {
             Position = position;
             NextLevel = next;
+            LastLevel = lastLevel;
         }
         public void Draw(SpriteBatch sb, Sprite[] sprite)
         {

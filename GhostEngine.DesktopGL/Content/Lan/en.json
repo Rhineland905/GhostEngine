@@ -22,6 +22,7 @@
   "MenuBar.Settings": "Settings",
   "MenuBar.Exit": "Exit",
   "MenuBar.DeathScreen": "Death screen settings",
+  "MenuBar.WinScreen": "Win screen settings",
 
   "Objects.Player": "Player",
   "Objects.Enemies": "Enemies",
@@ -57,17 +58,29 @@
   "MenuBar.Play": "Play",
 
   "Propertis.Exit.NextLevel": "Next Level",
+  "Propertis.Exit.lastLevel": "Finish the game",
+
   "Propertis.Player.MaxHP": "Max hearts",
   "Propertis.Player.speed": "Speed",
   "Propertis.Player.jump": "Jump",
   "Propertis.Player.gravity": "Gravity",
   "Propertis.Player.maxFall": "Max fall",
+
+  "Propertis.DeathScreen": "Death screen settings",
   "Propertis.DeathScreen.Title": "Title",
   "Propertis.DeathScreen.Description": "Description",
   "Propertis.DeathScreen.Red": "Red",
   "Propertis.DeathScreen.Green": "Green",
   "Propertis.DeathScreen.Blue": "Blue",
-  "Propertis.DeathScreen.ShowScore": "Show score"
+  "Propertis.DeathScreen.ShowScore": "Show score",
 
-} q
+  "Propertis.WinScreen": "Win screen settings",
+  "Propertis.WinScreen.Title": "Title",
+  "Propertis.WinScreen.Description": "Description",
+  "Propertis.WinScreen.Red": "Red",
+  "Propertis.WinScreen.Green": "Green",
+  "Propertis.WinScreen.Blue": "Blue",
+  "Propertis.WinScreen.ShowScore": "Show score"
+
+} 
     

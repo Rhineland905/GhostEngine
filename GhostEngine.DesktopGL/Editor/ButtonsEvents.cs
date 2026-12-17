@@ -37,7 +37,10 @@ namespace GhostEngine.DesktopGL.Editor
                     break;
 
                 case "Death Screen":
-                    SettingsPanel.Show(1);
+                    SettingsPanel.Show(1, "DeathScreen");
+                    break;
+                case "Win Screen":
+                    SettingsPanel.Show(2, "WinScreen");
                     break;
                 default:
                     MessageBox.ShowError(Localization.Get("ButtonsEvents.Non"));
