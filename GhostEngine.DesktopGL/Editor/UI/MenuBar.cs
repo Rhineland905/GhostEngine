@@ -3,11 +3,7 @@ using Myra.Graphics2D;
 using Myra.Graphics2D.Brushes;
 using Myra.Graphics2D.UI;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace GhostEngine.DesktopGL.Editor.UI
 {
@@ -41,6 +37,14 @@ namespace GhostEngine.DesktopGL.Editor.UI
             var winScreen = new MenuItem { Text = Localization.Get("MenuBar.WinScreen") };
             winScreen.Selected += (s, e) => ButtonsEvents.HandleMenuEvent("Win Screen");
             menu.Items.Add(winScreen);
+
+            var basicSettings = new MenuItem { Text = Localization.Get("MenuBar.BasicSettings") };
+            basicSettings.Selected += (s, e) => ButtonsEvents.HandleMenuEvent("Basic Settings");
+            menu.Items.Add(basicSettings);
+
+            var export = new MenuItem { Text = Localization.Get("MenuBar.Export") };
+            export.Selected += (s, e) => ButtonsEvents.HandleMenuEvent("Export");
+            menu.Items.Add(export);
 
             var playButton = new Button
             {

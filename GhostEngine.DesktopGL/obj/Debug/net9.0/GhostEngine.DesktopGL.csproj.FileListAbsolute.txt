@@ -76,7 +76,6 @@ C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\De
 C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Lan\ua.json
 C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Lan\LangName.json
 C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Fonts\PressStart2P-Regular.ttf
-C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\UI\sheet.png
 C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Sprites\Objects\Player\1.png
 C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Sprites\Objects\Player\2.png
 C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Sprites\Tiles\Floor\Floor_00.png
@@ -134,7 +133,6 @@ C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963
 C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963e-5a58238d4d45\scratchpad\build\Content\Sprites\Tiles\Spike.png
 C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963e-5a58238d4d45\scratchpad\build\Content\Status\saved.png
 C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963e-5a58238d4d45\scratchpad\build\Content\Status\unsaved.png
-C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963e-5a58238d4d45\scratchpad\build\Content\UI\sheet.png
 C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963e-5a58238d4d45\scratchpad\build\GhostEngine.exe
 C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963e-5a58238d4d45\scratchpad\build\GhostEngine.deps.json
 C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963e-5a58238d4d45\scratchpad\build\GhostEngine.runtimeconfig.json

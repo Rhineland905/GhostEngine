@@ -23,6 +23,8 @@
   "MenuBar.Exit": "Exit",
   "MenuBar.DeathScreen": "Death screen settings",
   "MenuBar.WinScreen": "Win screen settings",
+  "MenuBar.Export": "Export",
+  "MenuBar.BasicSettings": "Basic Settings",
 
   "Objects.Player": "Player",
   "Objects.Enemies": "Enemies",
@@ -80,7 +82,17 @@
   "Propertis.WinScreen.Red": "Red",
   "Propertis.WinScreen.Green": "Green",
   "Propertis.WinScreen.Blue": "Blue",
-  "Propertis.WinScreen.ShowScore": "Show score"
+  "Propertis.WinScreen.ShowScore": "Show score",
+
+  "Propertis.BasicSettings": "Basic Settings",
+  "Propertis.BasicSettings.Title": "Title",
+  "Propertis.BasicSettings.Description": "Description",
+  "Propertis.BasicSettings.Red": "Red",
+  "Propertis.BasicSettings.Green": "Green",
+  "Propertis.BasicSettings.Blue": "Blue",
+  "Propertis.BasicSettings.Background": "Background",
+  "Propertis.BasicSettings.Icon": "Icon",
+  "Propertis.BasicSettings.IconSet": "File"
 
 } 
     

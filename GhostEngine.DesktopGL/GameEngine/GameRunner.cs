@@ -11,8 +11,10 @@ using GhostEngine.DesktopGL.GameEngine.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Myra.Graphics2D.UI;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using static System.Net.Mime.MediaTypeNames;
 
@@ -50,14 +52,17 @@ namespace GhostEngine.DesktopGL.GameEngine
         private DeathScreenSettings _deathSettings = new DeathScreenSettings();
         private PlayerSetting _playerSettings = new PlayerSetting();
         private WinScreenSettings _winScreenSettings = new WinScreenSettings();
+        private BasicSettings _basicSettings = new BasicSettings();
 
         private Camera _camera = new Camera();
+        public static string projectFolder { get; set; }
         public GameRunner(string levelPath)
         {
             _graphics = new GraphicsDeviceManager(this);
-            Content.RootDirectory = "Content";
-            IsMouseVisible = true;
             _levelPath = levelPath;
+            projectFolder = Path.GetDirectoryName(Path.GetDirectoryName(_levelPath));
+            Content.RootDirectory = projectFolder + "\\Content";
+            IsMouseVisible = true;
 
             monitorW = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Width;
             monitorH = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height;
@@ -101,12 +106,14 @@ namespace GhostEngine.DesktopGL.GameEngine
             _level = LoadLevel.Load(_levelPath);
             _player = new Player(Vector2.Zero, _playerSettings);
             Restart();
-            _deathSettings = GameSettings.Load(_levelPath).DeathScreen;
-            _winScreenSettings = GameSettings.Load(_levelPath).WinScreen;
+            _deathSettings = GameSettings.Load(projectFolder).DeathScreen;
+            _winScreenSettings = GameSettings.Load(projectFolder).WinScreen;
+            _basicSettings = GameSettings.Load(projectFolder).BasicSettings;
+            Window.Title = _basicSettings.Title;
+
         }
         protected override void LoadContent()
         {
-            string sheetPath = Path.Combine(AppContext.BaseDirectory, "Content", "UI", "sheet.png");
             _assets.Load(GraphicsDevice);
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _pixel = new Texture2D(GraphicsDevice, 1, 1);
@@ -159,7 +166,7 @@ namespace GhostEngine.DesktopGL.GameEngine
         protected override void Draw(GameTime gameTime)
         {
             float t = (float)gameTime.TotalGameTime.TotalSeconds;
-            GraphicsDevice.Clear(Color.CornflowerBlue);
+            GraphicsDevice.Clear(new Color(_basicSettings.Red, _basicSettings.Green, _basicSettings.Blue));
 
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _camera.Transform);
             _exit?.Draw(_spriteBatch, _assets.Exit);

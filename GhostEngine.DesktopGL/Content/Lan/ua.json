@@ -23,6 +23,8 @@
   "MenuBar.Exit": "Вихід",
   "MenuBar.DeathScreen": "Налаштування екрана смерті",
   "MenuBar.WinScreen": "Налаштування екрана перемоги",
+  "MenuBar.Export": "Експорт",
+  "MenuBar.BasicSettings": "Основні налаштування",
 
   "Objects.Player": "Гравець",
   "Objects.Enemies": "Вороги",
@@ -80,5 +82,15 @@
   "Propertis.WinScreen.Red": "Червоний",
   "Propertis.WinScreen.Green": "Зелений",
   "Propertis.WinScreen.Blue": "Синій",
-  "Propertis.WinScreen.ShowScore": "Показувати рахунок"
+  "Propertis.WinScreen.ShowScore": "Показувати рахунок",
+
+  "Propertis.BasicSettings": "Основні налаштування",
+  "Propertis.BasicSettings.Title": "Назва",
+  "Propertis.BasicSettings.Description": "Опис",
+  "Propertis.BasicSettings.Red": "Червоний",
+  "Propertis.BasicSettings.Green": "Зелений",
+  "Propertis.BasicSettings.Blue": "Синій",
+  "Propertis.BasicSettings.Background": "Фон",
+  "Propertis.BasicSettings.Icon": "Іконка",
+  "Propertis.BasicSettings.IconSet": "Файл"
 }

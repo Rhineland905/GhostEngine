@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -20,7 +21,8 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
 
         private static Texture2D Load(GraphicsDevice gd, string path)
         {
-            return Texture2D.FromFile(gd, Path.Combine(AppContext.BaseDirectory, "Content", "Sprites",path));
+            
+            return Texture2D.FromFile(gd, Path.Combine(Path.GetFullPath(GameRunner.projectFolder), "Content", "Sprites",path));
         }
         public void Load(GraphicsDevice gd) {
             //Heart

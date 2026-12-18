@@ -138,7 +138,11 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
             }
             else if (type == 2) {
                 content = WinScreen.Create();
+            }else if(type == 3)
+            {
+                content = BasicSettings.Create();
             }
+
             else
             {
                 content = null;

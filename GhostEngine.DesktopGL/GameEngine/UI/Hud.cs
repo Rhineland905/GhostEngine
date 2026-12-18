@@ -18,7 +18,7 @@ namespace GhostEngine.DesktopGL.GameEngine.UI
 
         public void Load(GraphicsDevice gd)
         {
-            string paht = Path.Combine(AppContext.BaseDirectory, "Content", "Fonts", "PressStart2P-Regular.ttf");
+            string paht = Path.Combine(Path.GetFullPath(GameRunner.projectFolder), "Content", "Fonts", "PressStart2P-Regular.ttf");
             var fontSystem = new FontSystem();
             fontSystem.AddFont(File.ReadAllBytes(paht));
             _font = fontSystem.GetFont(28);

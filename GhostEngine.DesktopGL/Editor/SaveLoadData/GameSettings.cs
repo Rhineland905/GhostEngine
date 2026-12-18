@@ -26,11 +26,21 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
         public int Blue { get; set; } = 32;
         public bool ShowScore { get; set; } = true;
     }
+    public class BasicSettings
+    {
+        public string Title { get; set; } = "GhostEngine";
+        public int Red { get; set; } = 100;
+        public int Green { get; set; } = 149;
+        public int Blue { get; set; } = 237;
+        public string IconBmp { get; set; } = ""; 
+        public string IconIco { get; set; } = ""; 
+    }
     internal class GameSettings
     {
         private const string FileName = "GameSettings.json";
         public DeathScreen DeathScreen { get; set; } = new();
         public WinScreen WinScreen { get; set; } = new();
+        public BasicSettings BasicSettings { get; set; } = new();
 
         public void Save()
         {

@@ -23,6 +23,8 @@
   "MenuBar.Exit": "Izlaz",
   "MenuBar.DeathScreen": "Postavke zaslona smrti",
   "MenuBar.WinScreen": "Postavke zaslona pobjede",
+  "MenuBar.Export": "Izvoz",
+  "MenuBar.BasicSettings": "Osnovne postavke",
 
   "Objects.Player": "Igrač",
   "Objects.Enemies": "Neprijatelji",
@@ -80,5 +82,15 @@
   "Propertis.WinScreen.Red": "Crvena",
   "Propertis.WinScreen.Green": "Zelena",
   "Propertis.WinScreen.Blue": "Plava",
-  "Propertis.WinScreen.ShowScore": "Prikaži rezultat"
+  "Propertis.WinScreen.ShowScore": "Prikaži rezultat",
+
+  "Propertis.BasicSettings": "Osnovne postavke",
+  "Propertis.BasicSettings.Title": "Naslov",
+  "Propertis.BasicSettings.Description": "Opis",
+  "Propertis.BasicSettings.Red": "Crvena",
+  "Propertis.BasicSettings.Green": "Zelena",
+  "Propertis.BasicSettings.Blue": "Plava",
+  "Propertis.BasicSettings.Background": "Pozadina",
+  "Propertis.BasicSettings.Icon": "Ikona",
+  "Propertis.BasicSettings.IconSet": "Datoteka"
 }

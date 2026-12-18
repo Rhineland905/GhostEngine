@@ -42,6 +42,11 @@ namespace GhostEngine.DesktopGL.Editor
                 case "Win Screen":
                     SettingsPanel.Show(2, "WinScreen");
                     break;
+                case "Basic Settings":
+                    SettingsPanel.Show(3, "BasicSettings");
+                    break;
+                case "Export":
+                    break;
                 default:
                     MessageBox.ShowError(Localization.Get("ButtonsEvents.Non"));
                     break;

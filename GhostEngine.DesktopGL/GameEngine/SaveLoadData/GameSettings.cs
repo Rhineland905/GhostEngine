@@ -16,11 +16,11 @@ namespace GhostEngine.DesktopGL.GameEngine.SaveLoadData
         private const string FileName = "GameSettings.json";
         public DeathScreenSettings DeathScreen { get; set; } = new();
         public WinScreenSettings WinScreen { get; set; } = new();
+        public BasicSettings BasicSettings { get; set; } = new();
 
-        public static GameSettings Load(string _levelPath)
+        public static GameSettings Load(string projectFolder)
         {
-            string levelsFolder = Path.GetDirectoryName(_levelPath);
-            string projectFolder = Path.GetDirectoryName(levelsFolder);
+            
             string settingsPath = Path.Combine(projectFolder, FileName);
 
             try { 
