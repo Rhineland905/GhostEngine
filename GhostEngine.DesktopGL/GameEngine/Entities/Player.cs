@@ -167,7 +167,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             }else{
                 frame = assets.Player[0];
             }
-            var flip = _facingLeft ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            var flip = _facingLeft ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             frame.Draw(sb, Bounds, Color.White, flip);   
 
         }

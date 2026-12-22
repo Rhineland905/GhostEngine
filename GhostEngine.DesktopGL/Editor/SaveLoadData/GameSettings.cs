@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿
 using System.IO;
-using System.Linq;
-using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace GhostEngine.DesktopGL.Editor.SaveLoadData
 {
@@ -16,6 +12,7 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
         public int Green { get; set; } = 0;
         public int Blue { get; set; } = 0;
         public bool ShowScore { get; set; } = true;
+        public bool RestarFirstLevel { get; set; } = false;
     }
     public class WinScreen
     {
@@ -25,6 +22,7 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
         public int Green { get; set; } = 165;
         public int Blue { get; set; } = 32;
         public bool ShowScore { get; set; } = true;
+        public bool RestarFirstLevel { get; set; } = true;
     }
     public class BasicSettings
     {
@@ -33,7 +31,8 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
         public int Green { get; set; } = 149;
         public int Blue { get; set; } = 237;
         public string IconBmp { get; set; } = ""; 
-        public string IconIco { get; set; } = ""; 
+        public string IconIco { get; set; } = "";
+        public string FirstLevelPath { get; set; } = "";
     }
     internal class GameSettings
     {

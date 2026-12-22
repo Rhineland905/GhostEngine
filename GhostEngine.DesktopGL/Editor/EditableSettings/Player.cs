@@ -1,8 +1,6 @@
 ﻿using GhostEngine.DesktopGL.Editor.Model.Objects;
 using GhostEngine.DesktopGL.Editor.Settings;
 using Myra.Graphics2D.UI;
-using System.ComponentModel.DataAnnotations;
-using System.Data.Common;
 
 
 namespace GhostEngine.DesktopGL.Editor.EditableSettings

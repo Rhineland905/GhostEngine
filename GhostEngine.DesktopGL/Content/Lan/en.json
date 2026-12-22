@@ -61,6 +61,7 @@
 
   "Propertis.Exit.NextLevel": "Next Level",
   "Propertis.Exit.lastLevel": "Finish the game",
+  "Propertis.Exit.FirstLevel": "First Level",
 
   "Propertis.Player.MaxHP": "Max hearts",
   "Propertis.Player.speed": "Speed",
@@ -75,6 +76,7 @@
   "Propertis.DeathScreen.Green": "Green",
   "Propertis.DeathScreen.Blue": "Blue",
   "Propertis.DeathScreen.ShowScore": "Show score",
+  "Propertis.DeathScreen.RestartFromFirstLevel": "Restart from first level",
 
   "Propertis.WinScreen": "Win screen settings",
   "Propertis.WinScreen.Title": "Title",
@@ -83,6 +85,7 @@
   "Propertis.WinScreen.Green": "Green",
   "Propertis.WinScreen.Blue": "Blue",
   "Propertis.WinScreen.ShowScore": "Show score",
+  "Propertis.WinScreen.RestartFromFirstLevel": "Play again from first level",
 
   "Propertis.BasicSettings": "Basic Settings",
   "Propertis.BasicSettings.Title": "Title",

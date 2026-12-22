@@ -1,21 +1,17 @@
-﻿using GhostEngine.DesktopGL.Editor.Config;
-using GhostEngine.DesktopGL.Editor.Model.Objects;
+﻿using GhostEngine.DesktopGL.Editor.Model.Objects;
 using GhostEngine.DesktopGL.Editor.Settings;
 using GhostEngine.DesktopGL.Editor.UI;
 using Myra.Graphics2D;
 using Myra.Graphics2D.UI;
 using Myra.Graphics2D.UI.File;
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GhostEngine.DesktopGL.Editor.EditableSettings
 {
     internal class Exit
     {
+        private static bool chek=false;
         public static Widget Create(GameObject obj)
         {
             var panel = new HorizontalStackPanel
@@ -57,7 +53,25 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
                 obj.Properties["lastLevel"] = Convert.ToString(lastLevelButton.IsChecked);
                 EditorState.CurrentLevel.IsDirty = true;
             };
+            var FirstLevelButton = new CheckButton
+            {
+                Content = new Label { Text = Localization.Get("Propertis.Exit.FirstLevel") },
+                IsChecked = ChekFirstLevel()
 
+            };
+            FirstLevelButton.IsCheckedChanged += (s, e) =>
+            {
+                var gs = EditorState.GameSettings.BasicSettings;
+                if (chek && ChekFirstLevel())
+                {
+                    gs.FirstLevelPath = "";
+                }
+                else
+                {
+                    gs.FirstLevelPath = Path.GetFileName(ButtonsEvents.PathLastSaveLevel);
+                }
+                
+            };
 
             panel.Widgets.Add(title);
             panel.Widgets.Add(box);
@@ -66,6 +80,7 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
             var column = new VerticalStackPanel { Spacing = 4 };
             column.Widgets.Add(panel);
             column.Widgets.Add(lastLevelButton);
+            column.Widgets.Add(FirstLevelButton);
 
 
             return column;
@@ -85,6 +100,17 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
                 EditorState.CurrentLevel.IsDirty = true;
             };
             return dialog;
+        }
+        private static bool ChekFirstLevel()
+        {
+            var gs = EditorState.GameSettings.BasicSettings;
+            if (gs.FirstLevelPath == Path.GetFileName(ButtonsEvents.PathLastSaveLevel))
+            {
+                return true;
+            }
+            else { 
+                return false;
+            }
         }
     }
 }

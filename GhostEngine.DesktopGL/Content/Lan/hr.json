@@ -61,6 +61,7 @@
 
   "Propertis.Exit.NextLevel": "Sljedeća razina",
   "Propertis.Exit.lastLevel": "Završi igru",
+  "Propertis.Exit.FirstLevel": "Prva razina",
 
   "Propertis.Player.MaxHP": "Maks. srca",
   "Propertis.Player.speed": "Brzina",
@@ -75,6 +76,7 @@
   "Propertis.DeathScreen.Green": "Zelena",
   "Propertis.DeathScreen.Blue": "Plava",
   "Propertis.DeathScreen.ShowScore": "Prikaži rezultat",
+  "Propertis.DeathScreen.RestartFromFirstLevel": "Ponovno od prve razine",
 
   "Propertis.WinScreen": "Postavke zaslona pobjede",
   "Propertis.WinScreen.Title": "Naslov",
@@ -83,6 +85,7 @@
   "Propertis.WinScreen.Green": "Zelena",
   "Propertis.WinScreen.Blue": "Plava",
   "Propertis.WinScreen.ShowScore": "Prikaži rezultat",
+  "Propertis.WinScreen.RestartFromFirstLevel": "Igraj ponovno od prve razine",
 
   "Propertis.BasicSettings": "Osnovne postavke",
   "Propertis.BasicSettings.Title": "Naslov",

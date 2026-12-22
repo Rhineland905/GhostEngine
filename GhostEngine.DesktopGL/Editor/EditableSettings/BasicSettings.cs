@@ -4,12 +4,9 @@ using Myra.Graphics2D;
 using Myra.Graphics2D.UI;
 using Myra.Graphics2D.UI.File;
 using System;
-using System.Collections.Generic;
+
 using System.IO;
-using System.IO.Pipes;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace GhostEngine.DesktopGL.Editor.EditableSettings
 {

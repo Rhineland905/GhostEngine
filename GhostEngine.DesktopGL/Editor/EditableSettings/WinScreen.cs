@@ -1,10 +1,6 @@
 ﻿using GhostEngine.DesktopGL.Editor.Settings;
 using Myra.Graphics2D.UI;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GhostEngine.DesktopGL.Editor.EditableSettings
 {
@@ -35,7 +31,21 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
             {
                 gs.ShowScore = showScroce.IsChecked;
             };
+            
+
+            var restarFirstLevel = new CheckButton
+            {
+                Content = new Label { Text = Localization.Get("Propertis.WinScreen.RestartFromFirstLevel") },
+                IsChecked = gs.RestarFirstLevel
+            };
+
+            restarFirstLevel.IsCheckedChanged += (s, e) =>
+            {
+                gs.RestarFirstLevel = restarFirstLevel.IsChecked;
+            };
+
             column.Widgets.Add(showScroce);
+            column.Widgets.Add(restarFirstLevel);
             return column;
         }
         private static HorizontalStackPanel CreateTextbox(string value, string name, string dvalue, Action<string> setValue)

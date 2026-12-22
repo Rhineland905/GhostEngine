@@ -1,6 +1,5 @@
 ﻿using GhostEngine.DesktopGL.Editor.Canvas;
 using GhostEngine.DesktopGL.Editor.Config;
-using GhostEngine.DesktopGL.Editor.EditableSettings;
 using GhostEngine.DesktopGL.Editor.Model;
 using GhostEngine.DesktopGL.Editor.SaveLoadData;
 using GhostEngine.DesktopGL.Editor.Settings;
@@ -11,11 +10,8 @@ using Microsoft.Xna.Framework.Input;
 using Myra;
 using Myra.Graphics2D.UI;
 using System;
-using System.Diagnostics;
-using System.IO;
 using System.Runtime.InteropServices;
-using System.Xml.Linq;
-using static GhostEngine.DesktopGL.Editor.Config.SaveLoadConfig;
+
 
 
 namespace GhostEngine.DesktopGL.Editor
@@ -25,10 +21,8 @@ namespace GhostEngine.DesktopGL.Editor
        
         private GraphicsDeviceManager _graphics;
         private Desktop _desktop;
-        private Button _button;
         private Panel _mainPanel;
         private MouseState _previousMouse;
-        private KeyboardState _previousKeyboard;
 
         private SpriteBatch _spriteBatch;
         private Texture2D _pixel;
@@ -87,7 +81,6 @@ namespace GhostEngine.DesktopGL.Editor
             }
         }
 
-        // MonoGame has no Maximize API; DesktopGL runs on SDL2, so call it directly
         [DllImport("SDL2", CallingConvention = CallingConvention.Cdecl)]
         private static extern void SDL_MaximizeWindow(IntPtr window);
 
@@ -95,7 +88,6 @@ namespace GhostEngine.DesktopGL.Editor
         {
             base.Initialize();
 
-            // Fits the work area (no taskbar overlap); ClientSizeChanged then resizes the back buffer
             Window.Position = new Point((monitorW - windowW) / 2, (monitorH - windowH) / 2);
             try { SDL_MaximizeWindow(Window.Handle); }
             catch { }
@@ -178,9 +170,6 @@ namespace GhostEngine.DesktopGL.Editor
 
             //Check Icons 
             BotomLine.SetDirty(EditorState.CurrentLevel?.IsDirty ?? false);
-            
-
-            
 
             base.Update(gameTime);
         }

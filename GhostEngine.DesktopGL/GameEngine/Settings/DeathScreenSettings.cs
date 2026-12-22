@@ -15,6 +15,8 @@ namespace GhostEngine.DesktopGL.GameEngine.Settings
         public int Blue { get; set; } = 0;
         public int Green { get; set; } = 0;
         public bool ShowScore { get; set; } = true;
+        public bool RestarFirstLevel { get; set; } = false;
+
     }
-    
+
 }

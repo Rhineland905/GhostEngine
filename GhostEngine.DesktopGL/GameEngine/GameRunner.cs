@@ -16,6 +16,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using static System.Net.Mime.MediaTypeNames;
 
 
@@ -110,7 +111,29 @@ namespace GhostEngine.DesktopGL.GameEngine
             _winScreenSettings = GameSettings.Load(projectFolder).WinScreen;
             _basicSettings = GameSettings.Load(projectFolder).BasicSettings;
             Window.Title = _basicSettings.Title;
+            SetIcon(_basicSettings.IconBmp);
 
+        }
+
+        [DllImport("SDL2", CallingConvention = CallingConvention.Cdecl)]
+        private static extern IntPtr SDL_RWFromFile([MarshalAs(UnmanagedType.LPUTF8Str)] string file, string mode);
+        [DllImport("SDL2", CallingConvention = CallingConvention.Cdecl)]
+        private static extern IntPtr SDL_LoadBMP_RW(IntPtr src, int freesrc);
+        [DllImport("SDL2", CallingConvention = CallingConvention.Cdecl)]
+        private static extern void SDL_SetWindowIcon(IntPtr window, IntPtr icon);
+        [DllImport("SDL2", CallingConvention = CallingConvention.Cdecl)]
+        private static extern void SDL_FreeSurface(IntPtr surface);
+
+        private void SetIcon(string fileName)
+        {
+            if (string.IsNullOrEmpty(fileName)) return;
+            string path = Path.Combine(projectFolder, "Content", fileName);
+            if (!File.Exists(path)) return;
+
+            IntPtr icon = SDL_LoadBMP_RW(SDL_RWFromFile(path, "rb"), 1);
+            if (icon == IntPtr.Zero) return;
+            SDL_SetWindowIcon(Window.Handle, icon);
+            SDL_FreeSurface(icon);
         }
         protected override void LoadContent()
         {
@@ -129,18 +152,36 @@ namespace GhostEngine.DesktopGL.GameEngine
                 if (InputState.JustPressed(Keys.Enter))
                 {
                     _player.IsDead = !_player.IsDead;
-                    _player.Respawn();
-                    _player.Hp = _player.MaxHp;
-                    _score = 0;
-                    Restart();
+                    if (!_deathSettings.RestarFirstLevel)
+                    {
+                        _player.Respawn();
+                        _player.Hp = _player.MaxHp;
+                        Restart();
+                    }else
+                    {
+                        _score = 0;
+                        _coins.Clear();
+                        GoToNextLevel(_basicSettings.FirstLevelPath);
+                        
+                    }
+                    
                 }
                 return;
             }
             else if (_player.IsWon) {
                 if (InputState.JustPressed(Keys.Enter))
                 {
-                    this.Exit();
-                    
+                    if (!_winScreenSettings.RestarFirstLevel)
+                    {
+                        this.Exit();
+                    }
+                    else {
+                        _score = 0;
+                        _coins.Clear();
+                        GoToNextLevel(_basicSettings.FirstLevelPath);
+                    }
+
+
                 }
                 return;
             }
@@ -199,7 +240,7 @@ namespace GhostEngine.DesktopGL.GameEngine
         
         private void Restart()
         {
-            _coins.Clear();
+            bool n = false;
             _exit = null;
             int s = LevelRenderer.CellSize;
             foreach (var item in _level.Objects)
@@ -218,9 +259,10 @@ namespace GhostEngine.DesktopGL.GameEngine
 
                     _player = new Player(pos, _playerSettings);
                 }
-                else if (item.Definition.Id == 4)
+                else if (item.Definition.Id == 4 && _coins.Count == 0 || item.Definition.Id == 4 && n)
                 {
                     _coins.Add(new Coin(pos));
+                    n= true;
                 }
                 else if (item.Definition.Id == 5)
                 {

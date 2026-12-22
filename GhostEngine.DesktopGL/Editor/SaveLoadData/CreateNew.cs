@@ -1,12 +1,8 @@
 ﻿using GhostEngine.DesktopGL.Editor.Settings;
 using GhostEngine.DesktopGL.Editor.UI;
 using System;
-using System.Collections.Generic;
-using System.Diagnostics;
+
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GhostEngine.DesktopGL.Editor.SaveLoadData
 {

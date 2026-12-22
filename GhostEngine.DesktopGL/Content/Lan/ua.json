@@ -61,6 +61,7 @@
 
   "Propertis.Exit.NextLevel": "Наступний рівень",
   "Propertis.Exit.lastLevel": "Завершити гру",
+  "Propertis.Exit.FirstLevel": "Перший рівень",
 
   "Propertis.Player.MaxHP": "Макс. сердець",
   "Propertis.Player.speed": "Швидкість",
@@ -75,6 +76,7 @@
   "Propertis.DeathScreen.Green": "Зелений",
   "Propertis.DeathScreen.Blue": "Синій",
   "Propertis.DeathScreen.ShowScore": "Показувати рахунок",
+  "Propertis.DeathScreen.RestartFromFirstLevel": "Починати з першого рівня",
 
   "Propertis.WinScreen": "Налаштування екрана перемоги",
   "Propertis.WinScreen.Title": "Заголовок",
@@ -83,6 +85,7 @@
   "Propertis.WinScreen.Green": "Зелений",
   "Propertis.WinScreen.Blue": "Синій",
   "Propertis.WinScreen.ShowScore": "Показувати рахунок",
+  "Propertis.WinScreen.RestartFromFirstLevel": "Грати знову з першого рівня",
 
   "Propertis.BasicSettings": "Основні налаштування",
   "Propertis.BasicSettings.Title": "Назва",

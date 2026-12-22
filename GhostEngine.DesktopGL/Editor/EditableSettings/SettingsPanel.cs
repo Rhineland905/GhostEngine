@@ -2,17 +2,10 @@
 using GhostEngine.DesktopGL.Editor.SaveLoadData;
 using GhostEngine.DesktopGL.Editor.Settings;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
+
 using Myra.Graphics2D;
 using Myra.Graphics2D.Brushes;
 using Myra.Graphics2D.UI;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.WebSockets;
-using System.Reflection.Metadata;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GhostEngine.DesktopGL.Editor.EditableSettings
 {
@@ -67,7 +60,7 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
             exit.Click += (s, e) =>
             {
                 _panel.Visible = false;
-                
+                EditorState.GameSettings.Save();
             };
             
 
@@ -75,6 +68,8 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
             switch (obj.Definition.Id)
             {
                 case 5:
+                    EditorState.GameSettings = GameSettings.Load();
+
                     content = Exit.Create(obj);
                     break;
                 case 1:
@@ -132,20 +127,20 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
 
             
             Widget content;
-            if (type == 1)
+            switch (type)
             {
-                content = DeathScreen.Create();
-            }
-            else if (type == 2) {
-                content = WinScreen.Create();
-            }else if(type == 3)
-            {
-                content = BasicSettings.Create();
-            }
-
-            else
-            {
-                content = null;
+                case 1:
+                    content = DeathScreen.Create();
+                    break;
+                case 2:
+                    content = WinScreen.Create();
+                    break;
+                case 3:
+                    content = BasicSettings.Create();
+                    break;
+                default:
+                    content = null;
+                    break;
             }
             
 

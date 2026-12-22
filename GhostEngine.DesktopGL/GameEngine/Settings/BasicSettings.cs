@@ -13,7 +13,8 @@ namespace GhostEngine.DesktopGL.GameEngine.Settings
         public int Red { get; set; } = 100;
         public int Green { get; set; } = 149;
         public int Blue { get; set; } = 237;
+        public string IconBmp { get; set; } = "";
+        public string FirstLevelPath { get; set; } = "";
 
-        
     }
 }
