@@ -34,6 +34,7 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
                 Directory.CreateDirectory(path + "\\Content\\Sprites\\Objects\\Exit");
                 Directory.CreateDirectory(path + "\\Content\\Sprites\\Objects\\Hearts");
                 Directory.CreateDirectory(path + "\\Content\\Sprites\\Objects\\Player");
+                Directory.CreateDirectory(path + "\\Content\\Sprites\\Objects\\CrumblingPlatform");
 
                 //Create Sprites Tiles
                 Directory.CreateDirectory(path + "\\Content\\Sprites\\Tiles\\Floor");
@@ -52,6 +53,8 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
                 Copy("Sprites\\Objects\\Exit");
                 Copy("Sprites\\Objects\\Hearts");
                 Copy("Sprites\\Objects\\Player");
+                Copy("Sprites\\Objects\\CrumblingPlatform");
+
 
                 //Copy Sprites Tiles
                 Copy("Sprites\\Tiles\\Floor");

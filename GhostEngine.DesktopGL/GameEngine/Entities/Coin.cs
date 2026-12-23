@@ -17,7 +17,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             Position = position;
         }
 
-        public const int Size = 24;
+        private const int Size = 24;
 
         public void Draw(SpriteBatch sb, Sprite[] sprite, float time)
         {

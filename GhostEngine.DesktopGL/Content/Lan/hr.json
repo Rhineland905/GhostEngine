@@ -36,6 +36,7 @@
   "Objects.Bat": "Šišmiš",
   "Objects.Coin": "Novčić",
   "Objects.Exit": "Izlaz",
+  "Objects.CrumblingPlatform": "Rušljiva platforma",
 
   "Tiles.Terrain": "Teren",
   "Tiles.Platforms": "Platforme",
@@ -95,5 +96,9 @@
   "Propertis.BasicSettings.Blue": "Plava",
   "Propertis.BasicSettings.Background": "Pozadina",
   "Propertis.BasicSettings.Icon": "Ikona",
-  "Propertis.BasicSettings.IconSet": "Datoteka"
+  "Propertis.BasicSettings.IconSet": "Datoteka",
+
+  "Propertis.CrumblingPlatform.Time": "Vrijeme (s): ",
+  "Propertis.CrumblingPlatform": "Rušljiva platforma",
+  "Propertis.CrumblingPlatform.ResetTime": "Vrijeme obnove (s): "
 }

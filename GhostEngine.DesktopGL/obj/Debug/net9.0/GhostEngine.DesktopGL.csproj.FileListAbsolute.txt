@@ -154,3 +154,6 @@ C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\De
 C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Buttons\White\folder.png
 C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963e-5a58238d4d45\scratchpad\build\Content\Buttons\Black\folder.png
 C:\Users\Artem\AppData\Local\Temp\claude\df266899a2766caf\42e3680d-810a-406e-963e-5a58238d4d45\scratchpad\build\Content\Buttons\White\folder.png
+C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Sprites\Objects\CrumblingPlatform\1.png
+C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Sprites\Objects\CrumblingPlatform\2.png
+C:\Users\Artem\source\repos\GhostEngine\GhostEngine\GhostEngine.DesktopGL\bin\Debug\net9.0\Content\Sprites\Objects\CrumblingPlatform\3.png

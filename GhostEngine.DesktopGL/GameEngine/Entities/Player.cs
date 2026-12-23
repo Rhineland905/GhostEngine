@@ -60,7 +60,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             Respawn();
         }
 
-        public void Update(Level level,int levelHeight)
+        public void Update(Level level,int levelHeight, List<CrumblingPlatform> platforms)
         {
             if (_invincible > 0) _invincible -= 1f / 60;
 
@@ -135,6 +135,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
                 IsOnGround = true;
             }
 
+
             //damage
             if(Position.Y == levelHeight-Size)
             {
@@ -149,7 +150,18 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
                 _knockTime = 0.2f;
             }
             
-            //Exit
+            foreach(var p in platforms)
+            {
+                if (p.IsGone) continue;
+                var under = new Rectangle(Bounds.X, Bounds.Bottom, Size, 1);
+                bool touching = Bounds.Intersects(p.Bounds) || under.Intersects(p.Bounds);
+
+                if (Velocity.Y >= 0 && oldBottom <= p.Bounds.Top && touching) {
+                    Position.Y = p.Bounds.Top - Size;
+                    Velocity.Y = 0;
+                    IsOnGround = true;
+                }
+            }
 
 
         }

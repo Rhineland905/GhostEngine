@@ -12,11 +12,12 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
     internal class Assets
     {
         public Sprite Spikes, FloorAllNull;
-        public Sprite[,] Floor = new Sprite[4,4];
+        public Sprite[,] Floor = new Sprite[4, 4];
         public Sprite[] Heart = new Sprite[2];
         public Sprite[] Coin = new Sprite[2];
         public Sprite[] Player = new Sprite[2];
-        public Sprite[] Platform = new Sprite[2];
+        public Sprite Platform;
+        public Sprite[] CrumblingPlatform = new Sprite[3];
         public Sprite[] Exit = new Sprite[2];
 
         private static Texture2D Load(GraphicsDevice gd, string path)
@@ -61,9 +62,14 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
             Spikes = new Sprite(Load(gd, "Tiles/Spike.png"),null);
 
             //Platform
-            Platform[0] = new Sprite(Load(gd, "Tiles/Platforms/Platform1.png"), null);
-            Platform[1] = new Sprite(Load(gd, "Tiles/Platforms/Platform2.png"), null);
+            Platform = new Sprite(Load(gd, "Tiles/Platforms/Platform1.png"), null);
 
+            //CrumblingPlatform
+            CrumblingPlatform[0] = new Sprite(Load(gd, "Objects/CrumblingPlatform/1.png"),null);
+            CrumblingPlatform[1] = new Sprite(Load(gd, "Objects/CrumblingPlatform/2.png"),null);
+            CrumblingPlatform[2] = new Sprite(Load(gd, "Objects/CrumblingPlatform/3.png"),null);
+
+            //Exit
             Exit[0] = new Sprite(Load(gd, "Objects/Exit/Exit1.png"), null);
             Exit[1] = new Sprite(Load(gd, "Objects/Exit/Exit2.png"), null);
         }

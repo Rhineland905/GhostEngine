@@ -36,6 +36,7 @@
   "Objects.Bat": "Bat",
   "Objects.Coin": "Coin",
   "Objects.Exit": "Exit",
+  "Objects.CrumblingPlatform": "Crumbling platform",
 
   "Tiles.Terrain": "Terrain",
   "Tiles.Platforms": "Platforms",
@@ -95,7 +96,11 @@
   "Propertis.BasicSettings.Blue": "Blue",
   "Propertis.BasicSettings.Background": "Background",
   "Propertis.BasicSettings.Icon": "Icon",
-  "Propertis.BasicSettings.IconSet": "File"
+  "Propertis.BasicSettings.IconSet": "File",
+
+  "Propertis.CrumblingPlatform.Time": "Time (s): ",
+  "Propertis.CrumblingPlatform": "Crumbling platform",
+  "Propertis.CrumblingPlatform.ResetTime": "Respawn time (s): "
 
 } 
     

@@ -75,6 +75,10 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
                 case 1:
                     content = Player.Create(obj);
                     break;
+                case 6:
+                    content = CrumblingPlatform.Create(obj);
+                    break;
+
                 default:
                     content = null;
                     break;

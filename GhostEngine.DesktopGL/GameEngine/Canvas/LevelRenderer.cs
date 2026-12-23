@@ -31,7 +31,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
 
                             break;
                         case 2:
-                            assets.Platform[0].Draw(spriteBatch, cell, Color.White);
+                            assets.Platform.Draw(spriteBatch, cell, Color.White);
                             break;
                         case 3:
                              assets.Spikes.Draw(spriteBatch, cell, Color.White);

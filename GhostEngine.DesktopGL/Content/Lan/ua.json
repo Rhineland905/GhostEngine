@@ -36,6 +36,7 @@
   "Objects.Bat": "Кажан",
   "Objects.Coin": "Монета",
   "Objects.Exit": "Вихід",
+  "Objects.CrumblingPlatform": "Платформа, що руйнується",
 
   "Tiles.Terrain": "Ландшафт",
   "Tiles.Platforms": "Платформи",
@@ -95,5 +96,9 @@
   "Propertis.BasicSettings.Blue": "Синій",
   "Propertis.BasicSettings.Background": "Фон",
   "Propertis.BasicSettings.Icon": "Іконка",
-  "Propertis.BasicSettings.IconSet": "Файл"
+  "Propertis.BasicSettings.IconSet": "Файл",
+
+  "Propertis.CrumblingPlatform.Time": "Час (с): ",
+  "Propertis.CrumblingPlatform": "Платформа, що руйнується",
+  "Propertis.CrumblingPlatform.ResetTime": "Час відновлення (с): "
 }

@@ -41,6 +41,7 @@ namespace GhostEngine.DesktopGL.GameEngine
         private readonly RasterizerState _scissorState = new RasterizerState { ScissorTestEnable = true };
 
         private List<Coin> _coins = new List<Coin>();
+        private List<CrumblingPlatform> _crumblingPlatforms = new List<CrumblingPlatform>();
         private int _score;
         private Hud _hud = new Hud();
         private Assets _assets = new Assets();
@@ -187,7 +188,7 @@ namespace GhostEngine.DesktopGL.GameEngine
             }
 
             //Keyboard
-            _player.Update(_level, _level.Height * LevelRenderer.CellSize);
+            _player.Update(_level, _level.Height * LevelRenderer.CellSize, _crumblingPlatforms);
             _camera.Follow(_player.Bounds, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height, _level.Width * LevelRenderer.CellSize, _level.Height * LevelRenderer.CellSize);
 
             //Coins
@@ -201,6 +202,7 @@ namespace GhostEngine.DesktopGL.GameEngine
                 _player.IsWon = true;
             }
 
+            foreach (var p in _crumblingPlatforms) p.Update(_player.Bounds);
             base.Update(gameTime);
         }
 
@@ -209,13 +211,19 @@ namespace GhostEngine.DesktopGL.GameEngine
             float t = (float)gameTime.TotalGameTime.TotalSeconds;
             GraphicsDevice.Clear(new Color(_basicSettings.Red, _basicSettings.Green, _basicSettings.Blue));
 
-            _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _camera.Transform);
+            _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _camera.Transform, blendState: BlendState.NonPremultiplied);
             _exit?.Draw(_spriteBatch, _assets.Exit);
             LevelRenderer.Draw(_spriteBatch, _assets, _pixel, _level);
             _player.Draw(_spriteBatch, _pixel,_assets,t);
             foreach (var item in _coins)
             {
                 item.Draw(_spriteBatch, _assets.Coin, t);
+            }
+
+            foreach (var item in _crumblingPlatforms)
+            {
+                Debug.Write(item);
+                item.Draw(_spriteBatch, _assets.CrumblingPlatform);
             }
             _spriteBatch.End();
 
@@ -240,6 +248,7 @@ namespace GhostEngine.DesktopGL.GameEngine
         
         private void Restart()
         {
+            _crumblingPlatforms.Clear();
             bool n = false;
             _exit = null;
             int s = LevelRenderer.CellSize;
@@ -269,6 +278,14 @@ namespace GhostEngine.DesktopGL.GameEngine
                     item.Properties.TryGetValue("NextLevel", out string next);
                     item.Properties.TryGetValue("lastLevel", out string lastLevel);
                     _exit = new Exit(pos, next, Convert.ToBoolean(lastLevel));
+                }
+                else if (item.Definition.Id == 6)
+                {
+                    item.Properties.TryGetValue("Time", out string time);
+                    item.Properties.TryGetValue("ResetTime", out string ResetTime);
+                    float.TryParse(time, out float x);
+                    float.TryParse(ResetTime, out float y);
+                    _crumblingPlatforms.Add(new CrumblingPlatform(x, pos, y));
                 }
             }
         }
