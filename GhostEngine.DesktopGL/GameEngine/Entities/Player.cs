@@ -1,4 +1,5 @@
 ﻿
+using FontStashSharp;
 using GhostEngine.DesktopGL.GameEngine.Canvas;
 using GhostEngine.DesktopGL.GameEngine.Input;
 using GhostEngine.DesktopGL.GameEngine.Model;
@@ -7,6 +8,7 @@ using GhostEngine.DesktopGL.GameEngine.Settings;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Media;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -45,6 +47,8 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
         private int _knockDir;
 
 
+
+
         public Rectangle Bounds => new Rectangle((int)Position.X, (int)Position.Y, Size, Size);
         public Player(Vector2 start, PlayerSetting settings)
         {
@@ -60,8 +64,9 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             Respawn();
         }
 
-        public void Update(Level level,int levelHeight, List<CrumblingPlatform> platforms)
+        public void Update(Level level,int levelHeight, List<CrumblingPlatform> platforms,Sounds sound)
         {
+            bool wasOnGround = IsOnGround;
             if (_invincible > 0) _invincible -= 1f / 60;
 
             Velocity.X = 0;
@@ -73,6 +78,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             else { 
                 if (InputState.JustPressed(Keys.W) && IsOnGround)
                 {
+                    sound.Jump.Play();
                     Velocity.Y = -jumpUp;
                 }
                 if (InputState.IsDown(Keys.D)) { 
@@ -121,8 +127,10 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
                 while (TileCollider.Hits(level, Bounds)) {
                     Position.Y += dir;
                 }
-                
+
                 if (Velocity.Y > 0) IsOnGround = true;
+               
+
                 Velocity.Y = 0;
             }
 
@@ -140,11 +148,12 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             if(Position.Y == levelHeight-Size)
             {
                 Respawn();
-                TakeDamage(1);
+                TakeDamage(1,sound);
             }
 
             if (TileCollider.Touches(level, Bounds, 3)) {
-                TakeDamage(1);
+                TakeDamage(1, sound);
+                
                 Velocity.Y = -8;
                 _knockDir = _facingLeft ? 1 : -1;
                 _knockTime = 0.2f;
@@ -162,7 +171,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
                     IsOnGround = true;
                 }
             }
-
+            if (!wasOnGround && IsOnGround) sound.Land.Play();
 
         }
 
@@ -184,8 +193,9 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
 
         }
 
-        public void TakeDamage(int amount)
+        public void TakeDamage(int amount, Sounds sound)
         {
+            sound.Hurt.Play();
             if (IsDead || _invincible > 0) return;
             Hp -= amount;
             _invincible = 1f;

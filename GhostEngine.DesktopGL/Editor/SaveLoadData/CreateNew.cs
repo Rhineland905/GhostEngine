@@ -24,6 +24,9 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
                 //Create Fonts
                 Directory.CreateDirectory(path + "\\Content\\Fonts");
 
+                //Sounds
+                Directory.CreateDirectory(path + "\\Content\\Sounds");
+
                 //Create Sprites
                 Directory.CreateDirectory(path + "\\Content\\Sprites");
                 Directory.CreateDirectory(path + "\\Content\\Sprites\\Objects");
@@ -47,6 +50,9 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
 
                 //Copy Fonts
                 Copy("Fonts");
+
+                //Copy Sounds
+                Copy("Sounds");
 
                 //Copy Sprites Objects
                 Copy("Sprites\\Objects\\Coins");

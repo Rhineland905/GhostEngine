@@ -39,7 +39,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             }
         }
 
-        public void Update(Rectangle player) {
+        public bool Update(Rectangle player) {
             if (IsGone)
             {
                 _goneTimer += 1f / 60;
@@ -49,14 +49,19 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
                     _goneTimer = 0;
                     _timer = 0;
                 }
-                return;
+                return false;
             }
 
             var feet = new Rectangle(player.X, player.Bottom, player.Width, 1);
             bool onTop = feet.Intersects(Bounds);
 
             if (onTop || _timer > 0) _timer += 1f / 60;
-            if (_timer >= fixTime) IsGone = true;
+            if (_timer >= fixTime)
+            {
+                IsGone = true;
+                return true;
+            }
+            return false;
 
         }
 

@@ -25,6 +25,8 @@ namespace GhostEngine.DesktopGL.GameEngine
 {
     internal class GameRunner : Game
     {
+        private bool _endSoundPlayed=true;
+
         private GraphicsDeviceManager _graphics;
         private Level _level;
         private string _levelPath;
@@ -45,6 +47,7 @@ namespace GhostEngine.DesktopGL.GameEngine
         private int _score;
         private Hud _hud = new Hud();
         private Assets _assets = new Assets();
+        private Sounds _sounds = new Sounds();
         private Exit _exit;
 
         private DeathScreen _deathScreen = new DeathScreen();
@@ -139,6 +142,7 @@ namespace GhostEngine.DesktopGL.GameEngine
         protected override void LoadContent()
         {
             _assets.Load(GraphicsDevice);
+            _sounds.Load();
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _pixel = new Texture2D(GraphicsDevice, 1, 1);
             _pixel.SetData(new[] { Color.White });
@@ -150,9 +154,15 @@ namespace GhostEngine.DesktopGL.GameEngine
             InputState.Update();
             if (_player.IsDead)
             {
+                if (_endSoundPlayed)
+                {
+                    _endSoundPlayed = false;
+                    _sounds.Death.Play();
+                }
                 if (InputState.JustPressed(Keys.Enter))
                 {
                     _player.IsDead = !_player.IsDead;
+                    _endSoundPlayed = true;
                     if (!_deathSettings.RestarFirstLevel)
                     {
                         _player.Respawn();
@@ -170,8 +180,14 @@ namespace GhostEngine.DesktopGL.GameEngine
                 return;
             }
             else if (_player.IsWon) {
+                if (_endSoundPlayed)
+                {
+                    _endSoundPlayed = false;
+                    _sounds.Win.Play();
+                }
                 if (InputState.JustPressed(Keys.Enter))
                 {
+                    _endSoundPlayed = true;
                     if (!_winScreenSettings.RestarFirstLevel)
                     {
                         this.Exit();
@@ -188,21 +204,28 @@ namespace GhostEngine.DesktopGL.GameEngine
             }
 
             //Keyboard
-            _player.Update(_level, _level.Height * LevelRenderer.CellSize, _crumblingPlatforms);
+            _player.Update(_level, _level.Height * LevelRenderer.CellSize, _crumblingPlatforms,_sounds);
             _camera.Follow(_player.Bounds, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height, _level.Width * LevelRenderer.CellSize, _level.Height * LevelRenderer.CellSize);
 
             //Coins
-            _score += _coins.RemoveAll(c => c.Bounds.Intersects(_player.Bounds));
+            int got = _coins.RemoveAll(c => c.Bounds.Intersects(_player.Bounds));
+            if (got > 0) _sounds.Coin?.Play();
+            _score += got;
 
             //Exit
             if (_exit != null && _exit.Bounds.Intersects(_player.Bounds) && !_exit.LastLevel) {
+                _sounds.Exit.Play();
                 GoToNextLevel(_exit.NextLevel);
             }else if (_exit.Bounds.Intersects(_player.Bounds) && _exit.LastLevel)
             {
+                _sounds.Exit.Play();
                 _player.IsWon = true;
             }
 
-            foreach (var p in _crumblingPlatforms) p.Update(_player.Bounds);
+            foreach (var p in _crumblingPlatforms)
+            {
+                if (p.Update(_player.Bounds)) _sounds.Crumble?.Play();
+            }
             base.Update(gameTime);
         }
 
@@ -233,9 +256,11 @@ namespace GhostEngine.DesktopGL.GameEngine
 
             if (_player.IsDead)
             {
+              
                 _deathScreen.Draw(_spriteBatch, _pixel, _hud._font, _deathSettings, _score,
                                   GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
             }else if (_player.IsWon) {
+
                 _winScreen.Draw(_spriteBatch, _pixel, _hud._font, _winScreenSettings, _score,
                                   GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
             }

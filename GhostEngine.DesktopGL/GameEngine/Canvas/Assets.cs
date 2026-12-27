@@ -22,7 +22,6 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
 
         private static Texture2D Load(GraphicsDevice gd, string path)
         {
-            
             return Texture2D.FromFile(gd, Path.Combine(Path.GetFullPath(GameRunner.projectFolder), "Content", "Sprites",path));
         }
         public void Load(GraphicsDevice gd) {
