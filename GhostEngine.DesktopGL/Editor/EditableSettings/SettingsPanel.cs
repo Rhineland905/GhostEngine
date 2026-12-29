@@ -78,7 +78,12 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
                 case 6:
                     content = CrumblingPlatform.Create(obj);
                     break;
-
+                case 2:
+                    content = Slime.Create(obj);
+                    break;
+                case 3:
+                    content = Bat.Create(obj);
+                    break;
                 default:
                     content = null;
                     break;

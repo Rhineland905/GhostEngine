@@ -100,5 +100,9 @@
 
   "Propertis.CrumblingPlatform.Time": "Час (с): ",
   "Propertis.CrumblingPlatform": "Платформа, що руйнується",
-  "Propertis.CrumblingPlatform.ResetTime": "Час відновлення (с): "
+  "Propertis.CrumblingPlatform.ResetTime": "Час відновлення (с): ",
+
+  "Propertis.Bat.Damage": "Шкода: ",
+
+  "Propertis.Slime.Damage": "Шкода: "
 }

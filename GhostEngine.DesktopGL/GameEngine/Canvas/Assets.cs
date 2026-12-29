@@ -19,6 +19,8 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
         public Sprite Platform;
         public Sprite[] CrumblingPlatform = new Sprite[3];
         public Sprite[] Exit = new Sprite[2];
+        public Sprite[] Bat = new Sprite[3];
+        public Sprite[] Slime = new Sprite[3];
 
         private static Texture2D Load(GraphicsDevice gd, string path)
         {
@@ -71,6 +73,16 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
             //Exit
             Exit[0] = new Sprite(Load(gd, "Objects/Exit/Exit1.png"), null);
             Exit[1] = new Sprite(Load(gd, "Objects/Exit/Exit2.png"), null);
+
+            //Bat 
+            Bat[0] = new Sprite(Load(gd, "Objects/Bat/1.png"), null);
+            Bat[1] = new Sprite(Load(gd, "Objects/Bat/2.png"), null);
+            Bat[2] = new Sprite(Load(gd, "Objects/Bat/3.png"), null);
+
+            //Slime
+            Slime[0] = new Sprite(Load(gd, "Objects/Slime/1.png"), null);
+            Slime[1] = new Sprite(Load(gd, "Objects/Slime/2.png"), null);
+            Slime[2] = new Sprite(Load(gd, "Objects/Slime/3.png"), null);
         }
 
     }

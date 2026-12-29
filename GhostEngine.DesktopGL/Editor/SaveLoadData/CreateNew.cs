@@ -1,7 +1,7 @@
 ﻿using GhostEngine.DesktopGL.Editor.Settings;
 using GhostEngine.DesktopGL.Editor.UI;
 using System;
-
+using System.Diagnostics;
 using System.IO;
 
 namespace GhostEngine.DesktopGL.Editor.SaveLoadData
@@ -23,10 +23,13 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
 
                 //Create Fonts
                 Directory.CreateDirectory(path + "\\Content\\Fonts");
+                Copy("Fonts");
 
                 //Sounds
                 Directory.CreateDirectory(path + "\\Content\\Sounds");
+                Copy("Sounds");
 
+                /*
                 //Create Sprites
                 Directory.CreateDirectory(path + "\\Content\\Sprites");
                 Directory.CreateDirectory(path + "\\Content\\Sprites\\Objects");
@@ -66,10 +69,33 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
                 Copy("Sprites\\Tiles\\Floor");
                 Copy("Sprites\\Tiles\\Platforms");
                 Copy("Sprites\\Tiles\\");
+                */
+                CopySprites();
+
             }
             catch (Exception ex) { MessageBox.ShowError(ex.Message); }
             
         }
+
+        private static void CopySprites()
+        {
+            Directory.CreateDirectory(Path.Combine(ButtonsEvents.PathLastProject, "Content", "Sprites"));
+            string appPath = Path.Combine(AppContext.BaseDirectory, "Content","Sprites");
+            foreach (string folder in Directory.GetDirectories(appPath))
+            {
+    
+                string path = Path.Combine(ButtonsEvents.PathLastProject, "Content", "Sprites", Path.GetFileName(folder));
+                Directory.CreateDirectory(path);
+         
+                foreach (string folderIn in Directory.GetDirectories(Path.Combine(appPath,Path.GetFileName(folder)))){
+                    string pahtIn = Path.Combine(path,Path.GetFileName(folderIn));
+                    Directory.CreateDirectory(pahtIn);
+                    string rel = Path.GetRelativePath(Path.Combine(AppContext.BaseDirectory, "Content"), folderIn);
+                    Copy(rel);
+                }
+            }
+        }
+
         private static void Copy(string nameFol) {
             string appPath = Path.Combine(AppContext.BaseDirectory, "Content");
             foreach (string file in Directory.GetFiles(appPath + "\\" +nameFol))

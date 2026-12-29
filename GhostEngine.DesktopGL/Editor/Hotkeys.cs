@@ -35,9 +35,19 @@ namespace GhostEngine.DesktopGL.Editor
             {
                 ButtonsEvents.HandleMenuEvent("New Project");
             }
-            else if (ctrl && JustPressed(Keys.P)) {
+            else if (ctrl && JustPressed(Keys.P))
+            {
                 ButtonsEvents.HandleMenuEvent("Open Project");
             }
+            else if (ctrl && JustPressed(Keys.Z)) { 
+                History.Undo();
+            }
+            else if (ctrl && JustPressed(Keys.Y))
+            {
+                History.Redo();
+            }
+
+
             if (desktop.FocusedKeyboardWidget is TextBox)
             {
                 return;

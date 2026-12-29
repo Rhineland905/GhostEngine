@@ -100,5 +100,9 @@
 
   "Propertis.CrumblingPlatform.Time": "Vrijeme (s): ",
   "Propertis.CrumblingPlatform": "Rušljiva platforma",
-  "Propertis.CrumblingPlatform.ResetTime": "Vrijeme obnove (s): "
+  "Propertis.CrumblingPlatform.ResetTime": "Vrijeme obnove (s): ",
+
+  "Propertis.Bat.Damage": "Šteta: ",
+
+  "Propertis.Slime.Damage": "Šteta: "
 }

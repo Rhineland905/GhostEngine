@@ -163,7 +163,7 @@ namespace GhostEngine.DesktopGL.GameEngine
                 {
                     _player.IsDead = !_player.IsDead;
                     _endSoundPlayed = true;
-                    if (!_deathSettings.RestarFirstLevel)
+                    if (!_deathSettings.RestarFirstLevel || String.IsNullOrEmpty(_basicSettings.FirstLevelPath))
                     {
                         _player.Respawn();
                         _player.Hp = _player.MaxHp;
@@ -188,7 +188,7 @@ namespace GhostEngine.DesktopGL.GameEngine
                 if (InputState.JustPressed(Keys.Enter))
                 {
                     _endSoundPlayed = true;
-                    if (!_winScreenSettings.RestarFirstLevel)
+                    if (!_winScreenSettings.RestarFirstLevel || String.IsNullOrEmpty(_basicSettings.FirstLevelPath))
                     {
                         this.Exit();
                     }

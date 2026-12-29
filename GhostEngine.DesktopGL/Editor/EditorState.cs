@@ -1,5 +1,6 @@
 using GhostEngine.DesktopGL.Editor.Model;
 using GhostEngine.DesktopGL.Editor.SaveLoadData;
+using System;
 
 namespace GhostEngine.DesktopGL.Editor
 {
@@ -15,5 +16,7 @@ namespace GhostEngine.DesktopGL.Editor
         public static EditorTool CurrentTool { get; set; } = EditorTool.Paint;
 
         public static GameSettings GameSettings { get; set; } = new GameSettings();
+
+        public static Action<int, int> PickCell;
     }
 }

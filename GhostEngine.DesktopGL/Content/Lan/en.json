@@ -100,7 +100,11 @@
 
   "Propertis.CrumblingPlatform.Time": "Time (s): ",
   "Propertis.CrumblingPlatform": "Crumbling platform",
-  "Propertis.CrumblingPlatform.ResetTime": "Respawn time (s): "
+  "Propertis.CrumblingPlatform.ResetTime": "Respawn time (s): ",
+
+  "Propertis.Bat.Damage": "Damage: ",
+
+  "Propertis.Slime.Damage": "Damage: "
 
 } 
     
