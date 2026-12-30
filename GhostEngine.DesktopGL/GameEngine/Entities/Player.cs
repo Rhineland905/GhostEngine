@@ -153,10 +153,11 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
 
             if (TileCollider.Touches(level, Bounds, 3)) {
                 TakeDamage(1, sound);
-                
-                Velocity.Y = -8;
-                _knockDir = _facingLeft ? 1 : -1;
-                _knockTime = 0.2f;
+                if (_facingLeft) { 
+                    Knockback(1); 
+                } else { 
+                    Knockback(-1); 
+                }
             }
             
             foreach(var p in platforms)
@@ -195,8 +196,8 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
 
         public void TakeDamage(int amount, Sounds sound)
         {
-            sound.Hurt.Play();
             if (IsDead || _invincible > 0) return;
+            sound.Hurt.Play();
             Hp -= amount;
             _invincible = 1f;
             if (Hp <= 0) { 
@@ -211,6 +212,11 @@ namespace GhostEngine.DesktopGL.GameEngine.Entities
             IsOnGround = false;
         }
 
-        
+        public void Knockback(int dir)
+        {
+            Velocity.Y = -8;
+            _knockDir = dir;
+            _knockTime = 0.2f;
+        }
     }
 }

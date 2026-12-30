@@ -79,9 +79,24 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
             Coordinates.Widgets.Add(yBox);
             Coordinates.Widgets.Add(pick);
 
+            var speed = new HorizontalStackPanel
+            {
+                Spacing = 0
+            };
+            var speedTitle = new Label { Text = Localization.Get("Propertis.Bat.Speed") + ": " };
+            obj.Properties.TryGetValue("Speed", out string speedOut);
+            var boxSpeed = new TextBox { Text = speedOut ?? "2", ClipToBounds = true, Width = 100 };
+            boxSpeed.TextChangedByUser += (s, e) =>
+            {
+                obj.Properties["Speed"] = boxSpeed.Text;
+                EditorState.CurrentLevel.IsDirty = true;
+            };
+            speed.Widgets.Add(speedTitle);
+            speed.Widgets.Add(boxSpeed);
 
             var column = new VerticalStackPanel { Spacing = 4 };
             column.Widgets.Add(damage);
+            column.Widgets.Add(speed);
             column.Widgets.Add(new HorizontalSeparator());
             column.Widgets.Add(Coordinates);
             return column;

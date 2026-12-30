@@ -11,11 +11,13 @@ using GhostEngine.DesktopGL.GameEngine.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Myra.Graphics2D;
 using Myra.Graphics2D.UI;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Pipes;
 using System.Runtime.InteropServices;
 using static System.Net.Mime.MediaTypeNames;
 
@@ -25,6 +27,7 @@ namespace GhostEngine.DesktopGL.GameEngine
 {
     internal class GameRunner : Game
     {
+        //Basic
         private bool _endSoundPlayed=true;
 
         private GraphicsDeviceManager _graphics;
@@ -33,17 +36,21 @@ namespace GhostEngine.DesktopGL.GameEngine
         private SpriteBatch _spriteBatch;
         private Texture2D _pixel;
 
-        private Player _player;
-
+        //Window 
         private int windowW, windowH, monitorH, monitorW;
         private bool isFullscreen = false;
-
         private const int MinWindowWidth = 800;
         private const int MinWindowHeight = 500;
         private readonly RasterizerState _scissorState = new RasterizerState { ScissorTestEnable = true };
 
+        //Entities
+        private Player _player;
         private List<Coin> _coins = new List<Coin>();
+        private List<Bat> _bats = new List<Bat>();
+        private List<Slime> _slime = new List<Slime>();
         private List<CrumblingPlatform> _crumblingPlatforms = new List<CrumblingPlatform>();
+
+        //Others
         private int _score;
         private Hud _hud = new Hud();
         private Assets _assets = new Assets();
@@ -59,6 +66,7 @@ namespace GhostEngine.DesktopGL.GameEngine
         private WinScreenSettings _winScreenSettings = new WinScreenSettings();
         private BasicSettings _basicSettings = new BasicSettings();
 
+        //Camera
         private Camera _camera = new Camera();
         public static string projectFolder { get; set; }
         public GameRunner(string levelPath)
@@ -222,10 +230,35 @@ namespace GhostEngine.DesktopGL.GameEngine
                 _player.IsWon = true;
             }
 
+            //Crumbling Platforms
             foreach (var p in _crumblingPlatforms)
             {
                 if (p.Update(_player.Bounds)) _sounds.Crumble?.Play();
             }
+
+            //Bats
+            foreach (var b in _bats)
+            {
+                b.Update(_level);
+                if (b.Bounds.Intersects(_player.Bounds)) _player.TakeDamage(b.Damage, _sounds);
+            }
+
+            //Slime
+            foreach (var s in _slime)
+            {
+                s.Update(_level);
+                if (s.Bounds.Intersects(_player.Bounds))
+                {
+                    _player.TakeDamage(s.Damage, _sounds);
+                    int dir = 1;
+                    if (s.Bounds.Center.X > _player.Bounds.Center.X)
+                    {
+                        dir = -1;
+                    }
+                    _player.Knockback(dir);
+                }
+            }
+
             base.Update(gameTime);
         }
 
@@ -238,16 +271,31 @@ namespace GhostEngine.DesktopGL.GameEngine
             _exit?.Draw(_spriteBatch, _assets.Exit);
             LevelRenderer.Draw(_spriteBatch, _assets, _pixel, _level);
             _player.Draw(_spriteBatch, _pixel,_assets,t);
+
+            //Draw Coins
             foreach (var item in _coins)
             {
                 item.Draw(_spriteBatch, _assets.Coin, t);
             }
 
+            //Draw Crumbling Platforms
             foreach (var item in _crumblingPlatforms)
             {
-                Debug.Write(item);
                 item.Draw(_spriteBatch, _assets.CrumblingPlatform);
             }
+
+            //Draw Bats
+            foreach (var item in _bats)
+            {
+                item.Draw(_spriteBatch, _assets.Bat,t);
+            }
+
+            //Draw Slime
+            foreach(var item in _slime)
+            {
+                item.Draw(_spriteBatch, _assets.Slime,t);
+            }
+
             _spriteBatch.End();
 
             _spriteBatch.Begin();
@@ -274,6 +322,8 @@ namespace GhostEngine.DesktopGL.GameEngine
         private void Restart()
         {
             _crumblingPlatforms.Clear();
+            _bats.Clear();
+            _slime.Clear();
             bool n = false;
             _exit = null;
             int s = LevelRenderer.CellSize;
@@ -283,7 +333,7 @@ namespace GhostEngine.DesktopGL.GameEngine
                 if (item.Definition.Id == 1)
                 {
                     //int
-                    _playerSettings.MaxHp = GetPrInt(item, "MaxHP",3);
+                    _playerSettings.MaxHp = GetPrInt(item, "MaxHP", 3);
                     _playerSettings.Speed = GetPrInt(item, "speed", 5);
                     _playerSettings.JumpUp = GetPrInt(item, "jumpUp", 15);
 
@@ -296,7 +346,7 @@ namespace GhostEngine.DesktopGL.GameEngine
                 else if (item.Definition.Id == 4 && _coins.Count == 0 || item.Definition.Id == 4 && n)
                 {
                     _coins.Add(new Coin(pos));
-                    n= true;
+                    n = true;
                 }
                 else if (item.Definition.Id == 5)
                 {
@@ -306,12 +356,31 @@ namespace GhostEngine.DesktopGL.GameEngine
                 }
                 else if (item.Definition.Id == 6)
                 {
-                    item.Properties.TryGetValue("Time", out string time);
-                    item.Properties.TryGetValue("ResetTime", out string ResetTime);
-                    float.TryParse(time, out float x);
-                    float.TryParse(ResetTime, out float y);
-                    _crumblingPlatforms.Add(new CrumblingPlatform(x, pos, y));
+
+                    float time = GetPrFloat(item, "Time", 30);
+                    float ResetTime = GetPrFloat(item, "ResetTime", 30);
+
+                    _crumblingPlatforms.Add(new CrumblingPlatform(time, pos, ResetTime));
                 }
+                else if (item.Definition.Id == 3)
+                {
+                    int Damage = GetPrInt(item, "Damage", 1);
+                    int Speed = GetPrInt(item, "Speed", 2);
+                    float X2 = GetPrFloat(item, "X2", pos.X);
+                    float Y2 = GetPrFloat(item, "Y2", pos.Y);
+
+                    _bats.Add(new Bat(pos, Damage, X2, Y2, Speed));
+                }
+                else if (item.Definition.Id == 2) {
+                    int Damage = GetPrInt(item, "Damage", 1);
+                    int Speed = GetPrInt(item, "Speed", 2);
+                    float X2 = GetPrFloat(item, "X2", pos.X);
+                    float Y2 = GetPrFloat(item, "Y2", pos.Y);
+
+                    _slime.Add(new Slime(pos, Damage, X2, Y2, Speed));
+
+                }
+
             }
         }
 

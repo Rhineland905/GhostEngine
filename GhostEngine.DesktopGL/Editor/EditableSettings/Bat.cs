@@ -6,6 +6,7 @@ using Myra.Graphics2D.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+
 using System.Text;
 using System.Threading.Tasks;
 
@@ -43,7 +44,7 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
             var xBox = new TextBox { Text = X ?? "", ClipToBounds = true, Width = 50 };
             xBox.TextChangedByUser += (s, e) =>
             {
-                obj.Properties["X2"] = damageBox.Text;
+                obj.Properties["X2"] = xBox.Text;
                 EditorState.CurrentLevel.IsDirty = true;
             };
 
@@ -51,7 +52,7 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
             var yBox = new TextBox { Text = Y ?? "", ClipToBounds = true, Width = 50 };
             yBox.TextChangedByUser += (s, e) =>
             {
-                obj.Properties["Y2"] = damageBox.Text;
+                obj.Properties["Y2"] = yBox.Text;
                 EditorState.CurrentLevel.IsDirty = true;
             };
 
@@ -80,8 +81,25 @@ namespace GhostEngine.DesktopGL.Editor.EditableSettings
             Coordinates.Widgets.Add(yBox);
             Coordinates.Widgets.Add(pick);
 
+            var speed = new HorizontalStackPanel
+            {
+                Spacing = 0
+            };
+            var speedTitle = new Label { Text = Localization.Get("Propertis.Bat.Speed") +": "};
+            obj.Properties.TryGetValue("Speed", out string speedOut);
+            var boxSpeed = new TextBox { Text = speedOut ?? "2", ClipToBounds = true, Width = 100 };
+            boxSpeed.TextChangedByUser += (s, e) =>
+            {
+                obj.Properties["Speed"] = boxSpeed.Text;
+                EditorState.CurrentLevel.IsDirty = true;
+            };
+            speed.Widgets.Add(speedTitle);
+            speed.Widgets.Add(boxSpeed);
+
+
             var column = new VerticalStackPanel { Spacing = 4 };
             column.Widgets.Add(damage);
+            column.Widgets.Add(speed);
             column.Widgets.Add(new HorizontalSeparator());
             column.Widgets.Add(Coordinates);
             return column;
