@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Отдельный exe игры для экспорта. Внутри только код из GameEngine/ и этот Program.cs:
+    ни редактора, ни Myra. Собирается в bin\<Config>\net9.0\Runtime\ редактора,
+    откуда его копирует ExportGame.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <TieredCompilation>false</TieredCompilation>
+    <ApplicationIcon>..\..\..\Content\Icon.ico</ApplicationIcon>
+    <AssemblyName>Game</AssemblyName>
+    <RootNamespace>GhostEngine.Runtime</RootNamespace>
+    <OutDir>$(MSBuildThisFileDirectory)..\..\..\bin\$(Configuration)\$(TargetFramework)\Runtime\</OutDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*" />
+    <PackageReference Include="FontStashSharp.MonoGame" Version="1.6.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Тот же код игры, что и в редакторе: файлы не копируются, а подключаются ссылкой. -->
+    <Compile Include="..\..\..\GameEngine\**\*.cs" Link="GameEngine\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

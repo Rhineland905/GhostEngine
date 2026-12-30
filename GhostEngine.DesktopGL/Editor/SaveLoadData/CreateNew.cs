@@ -16,7 +16,7 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
                     MessageBox.ShowError(Localization.Get("CreateNew.ThisFolderAlreadyExists"));
                     return;
                 }
-                ButtonsEvents.PathLastProject = path;
+               
 
                 Directory.CreateDirectory(path);
                 Directory.CreateDirectory(path + "\\Content");
@@ -29,62 +29,22 @@ namespace GhostEngine.DesktopGL.Editor.SaveLoadData
                 Directory.CreateDirectory(path + "\\Content\\Sounds");
                 Copy("Sounds");
 
-                /*
-                //Create Sprites
-                Directory.CreateDirectory(path + "\\Content\\Sprites");
-                Directory.CreateDirectory(path + "\\Content\\Sprites\\Objects");
-                Directory.CreateDirectory(path + "\\Content\\Sprites\\Tiles");
-
-                //Create Sprites Objects
-                Directory.CreateDirectory(path + "\\Content\\Sprites\\Objects\\Coins");
-                Directory.CreateDirectory(path + "\\Content\\Sprites\\Objects\\Exit");
-                Directory.CreateDirectory(path + "\\Content\\Sprites\\Objects\\Hearts");
-                Directory.CreateDirectory(path + "\\Content\\Sprites\\Objects\\Player");
-                Directory.CreateDirectory(path + "\\Content\\Sprites\\Objects\\CrumblingPlatform");
-
-                //Create Sprites Tiles
-                Directory.CreateDirectory(path + "\\Content\\Sprites\\Tiles\\Floor");
-                Directory.CreateDirectory(path + "\\Content\\Sprites\\Tiles\\Platforms");
-
-
-                //Others Folders
+                CopySprites(path);
                 Directory.CreateDirectory(path + "\\Levels");
-                Directory.CreateDirectory(path + "\\Lang");
-
-                //Copy Fonts
-                Copy("Fonts");
-
-                //Copy Sounds
-                Copy("Sounds");
-
-                //Copy Sprites Objects
-                Copy("Sprites\\Objects\\Coins");
-                Copy("Sprites\\Objects\\Exit");
-                Copy("Sprites\\Objects\\Hearts");
-                Copy("Sprites\\Objects\\Player");
-                Copy("Sprites\\Objects\\CrumblingPlatform");
-
-
-                //Copy Sprites Tiles
-                Copy("Sprites\\Tiles\\Floor");
-                Copy("Sprites\\Tiles\\Platforms");
-                Copy("Sprites\\Tiles\\");
-                */
-                CopySprites();
 
             }
             catch (Exception ex) { MessageBox.ShowError(ex.Message); }
             
         }
 
-        private static void CopySprites()
+        private static void CopySprites(string copyPath)
         {
-            Directory.CreateDirectory(Path.Combine(ButtonsEvents.PathLastProject, "Content", "Sprites"));
+            Directory.CreateDirectory(Path.Combine(copyPath, "Content", "Sprites"));
             string appPath = Path.Combine(AppContext.BaseDirectory, "Content","Sprites");
             foreach (string folder in Directory.GetDirectories(appPath))
             {
     
-                string path = Path.Combine(ButtonsEvents.PathLastProject, "Content", "Sprites", Path.GetFileName(folder));
+                string path = Path.Combine(copyPath, "Content", "Sprites", Path.GetFileName(folder));
                 Directory.CreateDirectory(path);
          
                 foreach (string folderIn in Directory.GetDirectories(Path.Combine(appPath,Path.GetFileName(folder)))){

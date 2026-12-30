@@ -105,5 +105,10 @@
   "Propertis.Bat.Damage": "Šteta: ",
   "Propertis.Bat.Speed": "Brzina",
 
-  "Propertis.Slime.Damage": "Šteta: "
+  "Propertis.Slime.Damage": "Šteta: ",
+  "Propertis.Slime.Speed": "Brzina",
+
+  "ExportGame.NullProject": "Nijedan projekt nije otvoren. Najprije stvorite ili otvorite projekt.",
+  "ExportGame.NoLevels": "Projekt nema nijednu razinu. Najprije spremite barem jednu razinu."
+
 }

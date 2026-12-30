@@ -1,5 +1,6 @@
 ﻿using GhostEngine.DesktopGL.Editor.Config;
 using GhostEngine.DesktopGL.Editor.EditableSettings;
+using GhostEngine.DesktopGL.Editor.Export;
 using GhostEngine.DesktopGL.Editor.Model;
 using GhostEngine.DesktopGL.Editor.SaveLoadData;
 using GhostEngine.DesktopGL.Editor.Settings;
@@ -46,6 +47,7 @@ namespace GhostEngine.DesktopGL.Editor
                     SettingsPanel.Show(3, "BasicSettings");
                     break;
                 case "Export":
+                    ExportGame.Export();
                     break;
                 default:
                     MessageBox.ShowError(Localization.Get("ButtonsEvents.Non"));

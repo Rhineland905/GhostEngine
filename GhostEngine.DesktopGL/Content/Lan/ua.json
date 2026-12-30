@@ -105,5 +105,10 @@
   "Propertis.Bat.Damage": "Шкода: ",
   "Propertis.Bat.Speed": "Швидкість",
 
-  "Propertis.Slime.Damage": "Шкода: "
+  "Propertis.Slime.Damage": "Шкода: ",
+  "Propertis.Slime.Speed": "Швидкість",
+
+  "ExportGame.NullProject": "Немає відкритого проєкту. Спочатку створіть або відкрийте проєкт.",
+  "ExportGame.NoLevels": "У проєкті немає рівнів. Спочатку збережіть хоча б один рівень."
+
 }

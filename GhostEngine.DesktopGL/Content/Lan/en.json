@@ -105,7 +105,10 @@
   "Propertis.Bat.Damage": "Damage: ",
   "Propertis.Bat.Speed": "Speed",
 
-  "Propertis.Slime.Damage": "Damage: "
+  "Propertis.Slime.Damage": "Damage: ",
+  "Propertis.Slime.Speed": "Speed",
 
+  "ExportGame.NullProject": "No project is open. Create or open a project first.",
+  "ExportGame.NoLevels": "The project has no levels. Save at least one level first."
 } 
     

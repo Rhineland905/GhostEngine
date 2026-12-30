@@ -60,7 +60,7 @@ namespace GhostEngine.DesktopGL.GameEngine.Canvas
             Player[0] = new Sprite(Load(gd, "Objects/Player/1.png"),null);
             Player[1] = new Sprite(Load(gd, "Objects/Player/2.png"),null);
 
-            Spikes = new Sprite(Load(gd, "Tiles/Spike.png"),null);
+            Spikes = new Sprite(Load(gd, "Tiles/Spike/Spike.png"),null);
 
             //Platform
             Platform = new Sprite(Load(gd, "Tiles/Platforms/Platform1.png"), null);

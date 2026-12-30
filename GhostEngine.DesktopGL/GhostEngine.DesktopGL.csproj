@@ -8,7 +8,11 @@
     <ApplicationIcon>Content/Icon.ico</ApplicationIcon>
     <AssemblyName>GhostEngine</AssemblyName>
     <AssemblyTitle>GhostEngine</AssemblyTitle>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Editor\Export\Runtime\**</DefaultItemExcludes>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="Editor\Export\Runtime\GhostEngine.Runtime.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*" />
     <PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.*" />
